@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- Favicon: ND-monogram i tunn, elegant stil. Transparent bakgrund.
-       Gradient i sidans färger från mörkt läge: blått till lila. -->
+  <!-- Favicon: ND i elegant modestil (Didot-stil): hårfina och tjocka streck, små seriffer.
+       Transparent bakgrund. Gradient i sidans färger från mörkt läge: blått till lila. -->
   <defs>
     <linearGradient id="nd" x1="0" y1="1" x2="1" y2="0">
       <stop offset="0" stop-color="#2f6bff"/>
@@ -9,8 +9,19 @@
       <stop offset="1" stop-color="#9F4DFF"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke="url(#nd)" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter">
-    <path d="M9 52 V12 L29 52 V12"/>
-    <path d="M37 12 V52 H41 C59 52 59 12 41 12 Z"/>
+  <g fill="url(#nd)" fill-rule="evenodd">
+    <!-- N: hårfina staplar, tjockt diagonalt streck -->
+    <rect x="7.6" y="14" width="1.8" height="36"/>
+    <rect x="4.5" y="13" width="8" height="1.6"/>
+    <rect x="4.5" y="49.4" width="8" height="1.6"/>
+    <polygon points="8,14 14,14 31,50 25,50"/>
+    <rect x="28.6" y="14" width="1.8" height="34"/>
+    <rect x="25.5" y="13" width="8" height="1.6"/>
+    <!-- D: tjock stapel, bågen tunn upptill och nedtill men tjock till höger -->
+    <rect x="37" y="13" width="5" height="38"/>
+    <rect x="34.5" y="13" width="9" height="1.6"/>
+    <rect x="34.5" y="49.4" width="9" height="1.6"/>
+    <path d="M40 13 H45 C57 13 61.5 22 61.5 32 C61.5 42 57 51 45 51 H40 Z
+             M42 14.8 H45 C52.5 14.8 55.8 22 55.8 32 C55.8 42 52.5 49.2 45 49.2 H42 Z"/>
   </g>
 </svg>
