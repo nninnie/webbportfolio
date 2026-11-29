@@ -1,6 +1,6 @@
 /* -----------------------------------------
    🧭 SCROLL – hopp till sektionerna och pilen som följer med
-   Varje sektion har luft ovanför rubriken (22vh, 12vh på mobil). Vanliga #-länkar
+   Varje sektion har luft ovanför rubriken (40vh, 12vh på mobil). Vanliga #-länkar
    hamnar därför i luften. Här räknar vi i stället från rubriken
    och centrerar sektionen på skärmen.
 ----------------------------------------- */
