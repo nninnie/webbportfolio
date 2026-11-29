@@ -2698,3 +2698,22 @@ body.light .course.done .course-dot {
     font-size: 12px;
     font-weight: 900;
 }
+
+/* Menyn i ljust läge: Portfolio ser ut som de andra länkarna */
+body.light .nav-links a[href*="portfolio"],
+body.light .mobile-menu a[href*="portfolio"] {
+    font-weight: inherit;
+}
+
+/* Ljust läge: lite skarpare ikoner, som i mörkt läge */
+body.light {
+    --glyph-gradient: linear-gradient(150deg, #e11d74 0%, #c026d3 55%, #7e22ce 100%);
+    --glyph-glow: rgba(190, 24, 93, 0.3);
+}
+
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon,
+body.light .course.done .course-dot {
+    border-color: rgba(219, 39, 119, 0.3);
+}
