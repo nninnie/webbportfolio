@@ -2717,3 +2717,31 @@ body.light .prow-icon,
 body.light .course.done .course-dot {
     border-color: rgba(219, 39, 119, 0.3);
 }
+
+/* Porträtten: ring i gradient (glödfärg → lila) och glöden i glödfärgen utanför */
+.lock .portrait,
+.pcard > img {
+    padding: 5px;
+    background: linear-gradient(150deg, var(--glow) 0%, color-mix(in srgb, var(--glow) 40%, #9F4DFF) 55%, #9F4DFF 100%);
+    box-shadow: 0 0 60px color-mix(in srgb, var(--glow) 60%, transparent);
+}
+
+.pcard > img {
+    box-shadow: 0 0 30px color-mix(in srgb, var(--glow) 45%, transparent);
+}
+
+/* Mörkt läge: Samsungblå ring och glöd, med en lila ton i ringens slut */
+body:not(.light) .lock .portrait,
+body:not(.light) .pcard > img {
+    background: linear-gradient(150deg, #2f6bff 0%, var(--glow) 60%, #5b45e0 100%);
+}
+
+body:not(.light) .lock .portrait {
+    box-shadow:
+        0 0 40px color-mix(in srgb, var(--glow) 95%, transparent),
+        0 0 90px color-mix(in srgb, var(--glow) 70%, transparent);
+}
+
+body:not(.light) .pcard > img {
+    box-shadow: 0 0 34px color-mix(in srgb, var(--glow) 85%, transparent);
+}
