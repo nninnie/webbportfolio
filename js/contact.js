@@ -157,6 +157,10 @@ function initForm() {
 
             if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
+            // FormSubmit svarar 200 även när något gått fel, så vi läser också svaret
+            const result = await response.json();
+            if (String(result.success) !== "true") throw new Error(result.message || "FormSubmit svarade inte success");
+
             contactForm.reset();
             fields.forEach((input) => input.setAttribute("aria-invalid", "false"));
             setFormStatus(contactTexts.success, "success");
