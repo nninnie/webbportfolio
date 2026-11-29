@@ -2566,3 +2566,17 @@ body.light .pactions .pa-icon {
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
 }
+
+/* Mindre tomrum mellan sektionerna (förut 40vh) */
+.oneui-section,
+.contact-section {
+    padding-top: 22vh;
+}
+
+@media (max-width: 767px) {
+    .oneui-section,
+    .contact-section {
+        padding-top: 12vh;
+        padding-bottom: 0;
+    }
+}
