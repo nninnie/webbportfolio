@@ -2575,3 +2575,60 @@ body.light .pactions .pa-icon {
         padding-bottom: 0;
     }
 }
+
+/* =========================================================
+   🖤 APPIKONERNA SOM MÖRKT GLAS (val C)
+   Samma glasruta som kunskapsikonerna. Färgen sitter i symbolen
+   (gradient med svag glöd) i stället för i rutan.
+   ========================================================= */
+:root {
+    --glyph-gradient: linear-gradient(150deg, #4DA3FF 0%, #7b6bff 55%, #b28bff 100%);
+    --glyph-glow: rgba(110, 120, 255, 0.7);
+}
+
+body.light {
+    --glyph-gradient: linear-gradient(150deg, #f472b6 0%, #ec4899 50%, #a855f7 100%);
+    --glyph-glow: rgba(236, 72, 153, 0.45);
+}
+
+.win-icon,
+.folder-icon-box,
+.prow-icon {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 8px 20px -10px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 8px 18px -10px rgba(236, 72, 153, 0.35);
+}
+
+.prow-icon .glyph,
+.folder-icon-box .glyph,
+.win-icon .proj-glyph {
+    width: 20px;
+    height: 20px;
+    background: var(--glyph-gradient);
+    filter: drop-shadow(0 0 6px var(--glyph-glow));
+}
+
+.folder-icon-box .glyph {
+    width: 18px;
+    height: 18px;
+}
+
+/* Mer luft under rubrikerna i kunskapskorten (Backend, Frontend, Verktyg) */
+.folder-head {
+    gap: 12px;
+    margin-bottom: 26px;
+}
