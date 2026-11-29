@@ -2954,3 +2954,62 @@ body.light .course.done .course-dot::before {
     color: #ffffff;
     filter: none;
 }
+
+/* Referensavatarerna och kursbockarna: rundade fyrkanter i samma stil som appikonerna */
+.msg-avatar,
+.msg-avatar.av-1,
+.msg-avatar.av-2,
+.msg-avatar.av-3,
+.msg-avatar.av-4,
+.msg-avatar.av-group {
+    border-radius: 12px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 8px 20px -10px rgba(0, 0, 0, 0.8);
+    color: #b9c2ff;
+    text-shadow: 0 0 6px var(--glyph-glow);
+}
+
+body.light .msg-avatar,
+body.light .msg-avatar.av-1,
+body.light .msg-avatar.av-2,
+body.light .msg-avatar.av-3,
+body.light .msg-avatar.av-4,
+body.light .msg-avatar.av-group {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(150deg, #f472b6 0%, #ec4899 45%, #a855f7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        0 10px 22px -10px rgba(219, 39, 119, 0.6);
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(120, 0, 80, 0.35);
+}
+
+.course.done .course-dot,
+.course.next .course-dot {
+    border-radius: 6px;
+}
+
+/* Mörkt läge: kursbockarna och avatarerna med en blå-lila ton och svag glöd */
+body:not(.light) .course.done .course-dot,
+body:not(.light) .msg-avatar {
+    background: linear-gradient(150deg, rgba(79, 143, 247, 0.32) 0%, rgba(90, 92, 236, 0.26) 50%, rgba(154, 124, 248, 0.32) 100%);
+    border: 1px solid rgba(140, 150, 255, 0.4);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.22),
+        0 0 12px -2px rgba(110, 120, 255, 0.45);
+}
+
+body:not(.light) .course.done .course-dot::before {
+    background: linear-gradient(150deg, #9cc9ff, #c4b5fd);
+    -webkit-background-clip: text;
+    background-clip: text;
+}
+
+body:not(.light) .msg-avatar {
+    color: #e0e4ff;
+}
