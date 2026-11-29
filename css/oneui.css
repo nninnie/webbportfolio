@@ -2095,3 +2095,69 @@ body.light .pa-icon img.pa-logo {
 body.light .pactions .pa-icon .mask-icon {
     color: #2563eb;
 }
+
+
+/* =========================================================
+   🔷 SAMMA BLÅ LINJE I BÅDA LÄGENA
+   "/" och appikonerna i ljust läge matchar mörkt läge: blått till lila,
+   med en mjukare glöd.
+   ========================================================= */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    background: linear-gradient(170deg, #4DA3FF 0%, #2563eb 55%, #5b45e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.3));
+}
+
+body.light {
+    --app-icon: linear-gradient(150deg, #4DA3FF 0%, #2563eb 50%, #5b45e0 100%);
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -6px 10px -6px rgba(20, 30, 90, 0.35),
+        0 6px 14px -6px rgba(37, 99, 235, 0.45);
+}
+
+/* =========================================================
+   Om mig: GitHub och LinkedIn utan ringar, lika stora som ND-loggan,
+   och en subtil glöd vid hovring
+   ========================================================= */
+.pactions .pa-icon,
+body.light .pactions .pa-icon,
+.pactions a:hover .pa-icon {
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    font-size: 34px;
+}
+
+.pactions .pa-icon .mask-icon {
+    width: 34px;
+    height: 34px;
+    color: #4DA3FF;
+}
+
+body.light .pactions .pa-icon .mask-icon {
+    color: #2563eb;
+}
+
+.pactions a .pa-icon {
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.pactions a:hover .pa-icon,
+.pactions a:focus-visible .pa-icon {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 8px rgba(77, 163, 255, 0.45));
+}
+
+/* Ljust läge: ingen gammal lila text-skugga eller glödanimation bakom det blå snedstrecket */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    text-shadow: none;
+    animation: none;
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.3));
+}
