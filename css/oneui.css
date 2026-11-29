@@ -2256,11 +2256,11 @@ body.light {
         radial-gradient(55vmax 40vmax at 95% 30%, rgba(249, 168, 212, 0.45) 0%, transparent 60%),
         radial-gradient(60vmax 45vmax at 30% 100%, rgba(147, 197, 253, 0.4) 0%, transparent 60%),
         #f7f3fb;
-    --app-icon: linear-gradient(150deg, #8b5cf6 0%, #c084fc 55%, #f0abfc 100%);
+    --app-icon: linear-gradient(150deg, #f9a8d4 0%, #ec4899 55%, #a855f7 100%);
     --app-icon-shadow:
         inset 0 1px 0 rgba(255, 255, 255, 0.65),
         inset 0 -6px 10px -6px rgba(76, 29, 149, 0.35),
-        0 6px 16px -6px rgba(139, 92, 246, 0.5);
+        0 6px 16px -6px rgba(236, 72, 153, 0.45);
 }
 
 /* Riktigt glas på korten i ljust läge */
@@ -2280,23 +2280,6 @@ body.light .about-text p,
 body.light .bubble blockquote p,
 body.light .win-meta p {
     color: #3a2a48;
-}
-
-/* GitHub och LinkedIn i Om mig: vita loggor i appikon-rutor */
-.pactions .pa-icon,
-body.light .pactions .pa-icon,
-.pactions a:hover .pa-icon {
-    border-radius: 14px;
-    background: var(--gloss), var(--app-icon);
-    border: 1px solid rgba(255, 255, 255, 0.28);
-    box-shadow: var(--app-icon-shadow);
-}
-
-.pactions .pa-icon .mask-icon,
-body.light .pactions .pa-icon .mask-icon {
-    width: 24px;
-    height: 24px;
-    color: #ffffff;
 }
 
 /* Kontaktformuläret: vita linjeikoner i glödfärg, glasfält och gradientknapp */
@@ -2357,4 +2340,13 @@ body.light .field-glyph {
 
 body.light .btn-send .field-glyph {
     background: #ffffff;
+}
+
+/* Mörkt läge: appikonerna mest blå med lite lila */
+:root {
+    --app-icon: linear-gradient(150deg, #2563eb 0%, #1e3a8a 60%, #4338ca 100%);
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -6px 10px -6px rgba(0, 0, 0, 0.45),
+        0 6px 14px -6px rgba(37, 99, 235, 0.55);
 }
