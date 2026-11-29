@@ -2350,3 +2350,12 @@ body.light .btn-send .field-glyph {
         inset 0 -6px 10px -6px rgba(0, 0, 0, 0.45),
         0 6px 14px -6px rgba(37, 99, 235, 0.55);
 }
+
+/* GitHub och LinkedIn i Om mig: samma blå till lila gradient som ND-loggan */
+.pactions .pa-icon .mask-icon {
+    background: linear-gradient(150deg, #1e3a8a 0%, #4DA3FF 50%, #7c3aed 100%);
+}
+
+body.light .pactions .pa-icon .mask-icon {
+    background: linear-gradient(150deg, #1d4ed8 0%, #2563eb 35%, #5b45e0 70%, #7c3aed 100%);
+}
