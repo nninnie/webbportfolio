@@ -50,10 +50,11 @@ export function initTheme() {
         syncCvLinks();
     });
 
-    // Språk: växla mellan svenska och engelska sidan
+    // Språk: samma sida, byter mellan svenska och engelska (js/i18n.js)
     langBtn.addEventListener("click", () => {
-        const onEnglishPage = window.location.pathname.includes("index-en");
-        window.location.href = onEnglishPage ? "index.html" : "index-en.html";
+        const next = isEnglishPage ? "sv" : "en";
+        try { localStorage.setItem("lang", next); } catch (e) { /* privat läge */ }
+        window.location.search = "?lang=" + next;
     });
 
     // Färgväljarna skriver direkt till CSS-variabeln --glow
@@ -65,6 +66,7 @@ export function initTheme() {
         document.documentElement.style.setProperty("--glow", e.target.value);
     });
 
-    // Kör vid start
+    // Kör vid start (CV-länkarna pekar då direkt på rätt språk)
     setDefaultGlow();
+    syncCvLinks();
 }
