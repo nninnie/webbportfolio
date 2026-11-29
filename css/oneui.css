@@ -2470,3 +2470,52 @@ body.light {
 .prow-icon .glyph {
     filter: drop-shadow(0 0 4px var(--tint-glow));
 }
+
+/* =========================================================
+   🌸 LJUST LÄGE: ROSA, ORANGE OCH LILA – INGET BLÅTT
+   ========================================================= */
+
+/* "/" får en liten, ren glöd på själva strecket i stället för ett suddigt sken */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    background: linear-gradient(170deg, #f472b6 0%, #ec4899 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 4px rgba(236, 72, 153, 0.45));
+}
+
+/* Blå detaljer blir rosa till lila */
+body.light .key-blue {
+    color: #c026d3 !important;
+}
+
+body.light .pactions .pa-icon .mask-icon,
+body.light .lock-shortcuts .mask-icon {
+    background: linear-gradient(150deg, #db2777 0%, #ec4899 50%, #a855f7 100%);
+}
+
+body.light .pactions .pa-icon {
+    filter: drop-shadow(0 3px 8px rgba(236, 72, 153, 0.25));
+}
+
+/* Menyn: bara "Ladda ner CV" har färg */
+body.light .nav-links a[href*="portfolio"],
+body.light .mobile-menu a[href*="portfolio"] {
+    color: inherit;
+}
+
+/* Referenserna: samma tonade glas som appikonerna (runda, för det är personer) */
+.msg-avatar.av-1,
+.msg-avatar.av-2,
+.msg-avatar.av-3,
+.msg-avatar.av-4,
+.msg-avatar.av-group {
+    background: var(--tint-icon);
+    border: 1px solid var(--tint-border);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 16px -8px var(--tint-glow);
+    color: #ffffff;
+}

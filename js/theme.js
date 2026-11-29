@@ -6,7 +6,7 @@ import { isEnglishPage } from "./utils.js";
 
 // Standardfärger för glöden (--glow) i respektive tema
 const defaultDarkGlow = "#1428A0";   // blå
-const defaultLightGlow = "#9F4DFF";  // lila
+const defaultLightGlow = "#EC4899";  // rosa
 
 // CV-filer per språk och tema (mörkt läge / ljust läge)
 const CV_FILES = {
