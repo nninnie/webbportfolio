@@ -15,7 +15,7 @@
     <meta property="og:type" content="website">
 
     <title>Ninnie Dahlström - Portfolio</title>
-    <link rel="icon" type="image/svg+xml" href="image/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="image/favicon.svg?v=2">
     <!-- CSS i samma ordning som kaskaden kräver: grund först, ljust tema sist -->
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/navbar.css">
@@ -33,9 +33,10 @@
     <link rel="stylesheet" href="css/oneui.css">
     <!-- Typsnitt och ikoner: ansluter tidigt, en enda förfrågan för typsnitten,
          och ikonerna laddas utan att blockera att sidan visas -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Typsnitten ligger på den egna sajten (css/fonts.css), de viktigaste laddas först -->
+    <link rel="preload" href="fonts/poppins-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="fonts/poppins-700-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/fonts.css">
 </head>
 
 <body>
