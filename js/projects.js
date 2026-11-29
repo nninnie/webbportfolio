@@ -41,6 +41,17 @@ const projectsSv = {
         img: "image/portfolio/bra-surr.webp"
     },
 
+    "Webbportfolio – nninnie.se": {
+        icon: "globe",
+        description: "Den här sidan: responsiv portfolio i HTML, CSS och JavaScript med One UI-design.",
+        fullDescription: "Byggd utan ramverk, med ES-moduler och en CSS-fil per del av sidan. Mörkt och ljust läge, svenska och engelska på samma sida via en egen ordlista, väder från Open-Meteo och ett kontaktformulär med validering. Första versionen byggde jag själv. Designuppdateringen till One UI gjorde jag med Claude som verktyg, och jag granskade och testade varje steg.",
+        github: "https://github.com/nninnie/webbportfolio",
+        demo: "https://github.com/nninnie/webbportfolio#readme",
+        tech: ["HTML", "CSS", "JavaScript"],
+        features: ["ES-moduler, en modul per ansvar", "Mörkt/ljust läge och egen glödfärg", "Två språk via data-i18n och en ordlista", "Väder-API (Open-Meteo) med fetch", "HTML-validering och Lighthouse i GitHub Actions"],
+        img: "image/portfolio/webbportfolio.webp"
+    },
+
     "Hotellbokningssystem": {
         icon: "bed-double",
         description: "Konsolapp för hotellbokningar, byggt i C# och .NET med EF Core och SQL Server.",
@@ -118,6 +129,17 @@ const projectsEn = {
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core MVC + EF Core (SQLite)", "Identity with Admin/Moderator roles", "Quotes, search and paging", "Pin, lock and report posts", "28 tests with MSTest"],
         img: "image/portfolio/bra-surr.webp"
+    },
+
+    "Web portfolio – nninnie.se": {
+        icon: "globe",
+        description: "This site: a responsive portfolio in HTML, CSS and JavaScript with a One UI design.",
+        fullDescription: "Built without frameworks, using ES modules and one CSS file per part of the page. Dark and light mode, Swedish and English on the same page through my own dictionary, weather from Open-Meteo and a contact form with validation. I built the first version myself. The redesign to One UI was done with Claude as a tool, and I reviewed and tested every step.",
+        github: "https://github.com/nninnie/webbportfolio",
+        demo: "https://github.com/nninnie/webbportfolio#readme",
+        tech: ["HTML", "CSS", "JavaScript"],
+        features: ["ES modules, one module per responsibility", "Dark/light mode and custom glow colour", "Two languages via data-i18n and a dictionary", "Weather API (Open-Meteo) with fetch", "HTML validation and Lighthouse in GitHub Actions"],
+        img: "image/portfolio/webbportfolio.webp"
     },
 
     "Hotel Booking System": {
