@@ -73,14 +73,13 @@ export function initScroll() {
         if (section && SECTION_IDS.includes(section.id)) scrollToSection(section, false);
     });
 
-    // Pilen som följer med: dold i hero (där finns redan en pil) och vid sista sektionen
+    // Pilen som följer med: syns överallt, även i hero, men inte vid sista sektionen
     const arrow = document.getElementById("nextSection");
     const hero = document.querySelector(".lockscreen");
     if (!arrow) return;
 
     function updateArrow() {
-        const heroVisible = hero && hero.getBoundingClientRect().bottom > window.innerHeight * 0.5;
-        arrow.classList.toggle("is-hidden", heroVisible || !nextSection());
+        arrow.classList.toggle("is-hidden", !nextSection());
     }
 
     arrow.addEventListener("click", () => {
