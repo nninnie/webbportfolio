@@ -2897,3 +2897,60 @@ body.light .lia-glyph {
 body.light {
     --glyph-glow: rgba(219, 39, 119, 0.45);
 }
+
+/* Ljust läge: rubrikikonerna som rosa-lila appikoner med vit symbol (val A).
+   Kunskapsikonerna är kvar som vitt glas, så rubrik och innehåll skiljs åt. */
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon,
+body.light .lia-glyph {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(150deg, #f472b6 0%, #ec4899 45%, #a855f7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.7),
+        inset 0 -6px 10px -6px rgba(110, 0, 90, 0.35),
+        0 10px 22px -10px rgba(219, 39, 119, 0.6);
+}
+
+body.light .prow-icon .glyph,
+body.light .folder-icon-box .glyph,
+body.light .win-icon .proj-glyph,
+body.light .lia-glyph::before {
+    background: #ffffff;
+    filter: drop-shadow(0 1px 2px rgba(120, 0, 80, 0.35));
+}
+
+body.light .skill-icon {
+    background:
+        radial-gradient(circle at 30% 18%, #ffffff, transparent 60%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(252, 231, 243, 0.7));
+    border: 1px solid #ffffff;
+    box-shadow:
+        0 0 0 1px rgba(219, 39, 119, 0.12),
+        0 10px 22px -12px rgba(190, 24, 93, 0.45);
+}
+
+/* Mörkt läge: Samsungblå porträttring med en tydlig lila kant längst ner */
+body:not(.light) .lock .portrait,
+body:not(.light) .pcard > img {
+    background: linear-gradient(150deg, #4DA3FF 0%, #2f6bff 35%, #1428A0 65%, #9F4DFF 100%);
+}
+
+/* Ljust läge: kursbockarna som små rosa-lila appikoner med vit bock */
+body.light .course.done .course-dot {
+    background:
+        radial-gradient(circle at 30% 20%, rgba(255, 255, 255, 0.55), transparent 55%),
+        linear-gradient(150deg, #f472b6 0%, #ec4899 45%, #a855f7 100%);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 4px 10px -4px rgba(219, 39, 119, 0.55);
+}
+
+body.light .course.done .course-dot::before {
+    background: none;
+    -webkit-background-clip: border-box;
+    background-clip: border-box;
+    color: #ffffff;
+    filter: none;
+}
