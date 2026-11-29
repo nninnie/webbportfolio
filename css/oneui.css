@@ -2745,3 +2745,155 @@ body:not(.light) .lock .portrait {
 body:not(.light) .pcard > img {
     box-shadow: 0 0 34px color-mix(in srgb, var(--glow) 85%, transparent);
 }
+
+/* =========================================================
+   ✨ FINPUTS: REFERENSER, KONTAKT OCH UX/UI
+   ========================================================= */
+
+/* Referenser: djupare glas och ett stort citattecken i gradient */
+.bubble {
+    border-color: rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 18px 40px -24px rgba(0, 0, 0, 0.8),
+        0 0 30px -18px rgba(110, 120, 255, 0.5);
+}
+
+body.light .bubble {
+    border-color: rgba(236, 72, 153, 0.2);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 16px 34px -22px rgba(190, 24, 93, 0.35);
+}
+
+.bubble blockquote {
+    position: relative;
+}
+
+.bubble blockquote::before {
+    content: "\201C";
+    position: absolute;
+    right: 14px;
+    top: -18px;
+    font: 700 64px/1 Georgia, serif;
+    background: var(--glyph-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    opacity: 0.55;
+    pointer-events: none;
+}
+
+/* Kontakt: djupare glas och kant på widgetarna och skrivbordsikonerna */
+.weather-widget,
+.lia-widget {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 18px 36px -20px rgba(0, 0, 0, 0.6);
+}
+
+body.light .weather-widget,
+body.light .lia-widget {
+    border-color: rgba(236, 72, 153, 0.22);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        0 14px 30px -18px rgba(190, 24, 93, 0.35);
+}
+
+.desktop-icon-img {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.2),
+        0 10px 20px -10px rgba(0, 0, 0, 0.6);
+}
+
+/* Kurser före LIA: liten glasikon i stället för emojin */
+.lia-glyph {
+    display: inline-grid;
+    place-items: center;
+    width: 22px;
+    height: 22px;
+    margin-right: 8px;
+    vertical-align: -6px;
+    border-radius: 7px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+body.light .lia-glyph {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.95), rgba(253, 226, 240, 0.75));
+    border-color: rgba(219, 39, 119, 0.3);
+}
+
+.lia-glyph::before {
+    content: "";
+    width: 13px;
+    height: 13px;
+    background: var(--glyph-gradient);
+    -webkit-mask: url("../image/icons/lucide/book-open.svg") center / contain no-repeat;
+    mask: url("../image/icons/lucide/book-open.svg") center / contain no-repeat;
+}
+
+/* Laptopen lika bred som korten i de andra sektionerna */
+@media (min-width: 1200px) {
+    .contact-section .device-frame {
+        width: min(90%, calc((100svh - 110px) * 1.6));
+    }
+}
+
+/* Ljust läge: UX/UI blått igen, så att alla fyra färgerna finns med */
+body.light .key-blue {
+    color: #3b82f6 !important;
+}
+
+/* Mobil: mindre glasoskärpa på små ikoner, så sidan blir snabbare */
+@media (max-width: 767px) {
+    .win-icon,
+    .folder-icon-box,
+    .prow-icon,
+    .msg-avatar,
+    .skill-icon,
+    .pa-icon,
+    .lock-shortcuts > a,
+    .contact-card input,
+    .contact-card textarea {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .glass,
+    .bubble {
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+    }
+}
+
+/* Citattecknet ligger i hörnet utan att krocka med texten */
+.bubble blockquote {
+    padding-right: 48px;
+}
+
+.bubble blockquote::before {
+    top: -10px;
+    right: 4px;
+}
+
+/* Ljust läge: ikonerna som frostat glas med rosa djup, lika premium som mörkt läge */
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon,
+body.light .course.done .course-dot,
+body.light .lia-glyph {
+    background:
+        radial-gradient(circle at 30% 18%, rgba(255, 255, 255, 0.95), transparent 55%),
+        linear-gradient(160deg, rgba(255, 255, 255, 0.75) 0%, rgba(252, 214, 236, 0.7) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow:
+        0 0 0 1px rgba(219, 39, 119, 0.14),
+        inset 0 -3px 8px -3px rgba(219, 39, 119, 0.22),
+        0 10px 22px -10px rgba(190, 24, 93, 0.5);
+}
+
+body.light {
+    --glyph-glow: rgba(219, 39, 119, 0.45);
+}
