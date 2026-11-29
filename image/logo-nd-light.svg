@@ -1,12 +1,12 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <!-- Favicon: ND i elegant modestil (Didot-stil): hårfina och tjocka streck, små seriffer.
-       Transparent bakgrund. Gradient i sidans färger från mörkt läge: blått till lila. -->
+       Transparent bakgrund. Djupare blått till lila för ljust läge, så att den inte bleknar. -->
   <defs>
     <linearGradient id="nd" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#2f6bff"/>
-      <stop offset="0.4" stop-color="#4DA3FF"/>
-      <stop offset="0.75" stop-color="#7b6bff"/>
-      <stop offset="1" stop-color="#9F4DFF"/>
+      <stop offset="0" stop-color="#1d4ed8"/>
+      <stop offset="0.4" stop-color="#2563eb"/>
+      <stop offset="0.75" stop-color="#5b45e0"/>
+      <stop offset="1" stop-color="#7c3aed"/>
     </linearGradient>
   </defs>
   <g fill="url(#nd)" fill-rule="evenodd">

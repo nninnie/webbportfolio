@@ -2070,3 +2070,28 @@ body.light .lock .color-icon {
     border-radius: 0;
     object-fit: contain;
 }
+
+/* Ljust läge: GitHub och LinkedIn i Om mig blir blå som i mörkt läge,
+   och knapparna får mer glas och en svag glöd */
+body.light .pactions .pa-icon {
+    color: #2563eb;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    box-shadow: var(--chip-shadow);
+}
+
+body.light .pactions .pa-icon.pa-icon-logo {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* ND-loggan får en svag glöd så att den syns mot den ljusa bakgrunden */
+body.light .pa-icon img.pa-logo {
+    filter: drop-shadow(0 2px 6px rgba(37, 99, 235, 0.25));
+}
+
+/* Ikonerna är span-element, och en äldre regel färgar alla span mörka i ljust läge */
+body.light .pactions .pa-icon .mask-icon {
+    color: #2563eb;
+}
