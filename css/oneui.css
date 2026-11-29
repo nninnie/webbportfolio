@@ -1566,7 +1566,7 @@ body.light .notif-title::before {
 }
 
 .course.now .course-dot {
-    background: #4DA3FF;
+    background: var(--glow);
     box-shadow: 0 0 8px var(--glow);
 }
 
@@ -1793,7 +1793,7 @@ body.light .navbar {
     width: 0;
     height: 2px;
     border-radius: 2px;
-    background: #4DA3FF;
+    background: var(--glow);
     box-shadow: 0 0 8px var(--glow);
     transform: translateX(-50%);
     transition: width 0.25s ease;
