@@ -2426,3 +2426,47 @@ body.light .course-progress-bar {
 body.light .lock-shortcuts .mask-icon {
     background: linear-gradient(150deg, #1e3a8a 0%, #3b82f6 50%, #7c3aed 100%);
 }
+
+/* =========================================================
+   🧊 TONAT GLAS PÅ ALLA APPIKONER
+   Samma form överallt (rundad fyrkant, One UI) och halvgenomskinlig
+   färg, så att bakgrunden syns igenom som på kunskapsikonerna.
+   Den vita symbolen får en svag glöd och är det som poppar.
+   ========================================================= */
+:root {
+    --tint-icon: linear-gradient(150deg, rgba(79, 143, 247, 0.42) 0%, rgba(90, 92, 236, 0.38) 50%, rgba(154, 124, 248, 0.42) 100%);
+    --tint-border: rgba(255, 255, 255, 0.22);
+    --tint-glow: rgba(110, 120, 255, 0.85);
+}
+
+body.light {
+    --tint-icon: linear-gradient(150deg, rgba(244, 114, 182, 0.85) 0%, rgba(236, 72, 153, 0.75) 50%, rgba(168, 85, 247, 0.75) 100%);
+    --tint-border: rgba(255, 255, 255, 0.8);
+    --tint-glow: rgba(236, 72, 153, 0.6);
+}
+
+.win-icon,
+.folder-icon-box,
+.prow-icon,
+.course.done .course-dot,
+.contact-card .btn-send {
+    background: var(--tint-icon);
+    border: 1px solid var(--tint-border);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 16px -8px var(--tint-glow);
+}
+
+/* Samma rundade fyrkant som de andra ikonerna */
+.win-icon {
+    border-radius: 11px;
+}
+
+/* Den vita symbolen poppar med en svag glöd */
+.win-icon > *,
+.folder-icon-box .glyph,
+.prow-icon .glyph {
+    filter: drop-shadow(0 0 4px var(--tint-glow));
+}
