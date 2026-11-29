@@ -166,6 +166,7 @@ webbportfolio/
 │   ├── main.js         # startpunkt
 │   ├── i18n.js · utils.js · theme.js · weather.js · device-clock.js
 │   └── navbar.js · hero-typing.js · contact.js · projects.js
+├── fonts/              # typsnitten (Poppins, JetBrains Mono, Great Vibes), laddas via css/fonts.css
 ├── image/
 │   ├── icons/          # ikoner i kontaktdelen
 │   ├── portfolio/      # skärmbilder till projekten
