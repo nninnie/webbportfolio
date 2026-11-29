@@ -39,10 +39,10 @@
 </head>
 
 <body>
-<a href="#main" class="skip-link">Hoppa till innehåll</a>
+<a href="#main" class="skip-link" data-i18n="page.1">Hoppa till innehåll</a>
 
 <header class="navbar">
-    <nav aria-label="Huvudmeny">
+    <nav aria-label="Huvudmeny" data-i18n-attr="aria-label:header.1.aria-label">
 
         <!-- Väder till vänster -->
         <div class="weather-box">
@@ -52,30 +52,30 @@
 
 
         <!-- Hamburgarmeny (mobil) -->
-        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobileMenu">
+        <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Öppna meny" aria-expanded="false" aria-controls="mobileMenu" data-i18n-attr="aria-label:hamburgerBtn.1.aria-label">
             ☰
         </button>
 
         <!-- Menylänkar -->
         <ul class="nav-links" id="navLinks">
-            <li><a href="#about">Om mig</a></li>
-            <li><a href="#skills">Kunskaper</a></li>
+            <li><a href="#about" data-i18n="navLinks.1">Om mig</a></li>
+            <li><a href="#skills" data-i18n="navLinks.2">Kunskaper</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
-            <li><a href="#reference">Referenser</a></li>
-            <li><a href="#contact">Kontakt</a></li>
-            <li><a href="image/cv-ninnie-dahlstrom.pdf" download>Ladda ner CV</a></li>
+            <li><a href="#reference" data-i18n="navLinks.3">Referenser</a></li>
+            <li><a href="#contact" data-i18n="navLinks.4">Kontakt</a></li>
+            <li><a href="image/cv-ninnie-dahlstrom.pdf" download data-i18n="navLinks.5">Ladda ner CV</a></li>
         </ul>
 
         <!-- Dark/Light Mode & Språk längst till höger -->
         <div class="nav-controls">
 
     <!-- TEMA-KNAPP -->
-<button type="button" id="themeToggle" class="icon-btn" aria-label="Ändra tema">
+<button type="button" id="themeToggle" class="icon-btn" aria-label="Ändra tema" data-i18n-attr="aria-label:themeToggle.1.aria-label">
     <span class="mode-icon">🌗</span>
 </button>
 
 <!-- SPRÅK BUTTON -->
-<button type="button" id="languageToggle" class="icon-btn" aria-label="Ändra språk">
+<button type="button" id="languageToggle" class="icon-btn" aria-label="Ändra språk" data-i18n-attr="aria-label:languageToggle.1.aria-label">
     <span class="mode-icon">🌍</span>
 </button>
 
@@ -86,7 +86,7 @@
 
 
             <!-- Dold select språk - måste ha -->
-            <label for="languageSelect" class="visually-hidden">Språk</label>
+            <label for="languageSelect" class="visually-hidden" data-i18n="header.2">Språk</label>
 
             <select id="languageSelect" class="hidden-select">
                 <option value="sv">SV</option>
@@ -98,12 +98,12 @@
 
     <!-- Mobilmeny som glider ner -->
     <div class="mobile-menu" id="mobileMenu">
-        <a href="#about">Om mig</a>
-        <a href="#skills">Kunskaper</a>
+        <a href="#about" data-i18n="mobileMenu.1">Om mig</a>
+        <a href="#skills" data-i18n="mobileMenu.2">Kunskaper</a>
         <a href="#portfolio">Portfolio</a>
-        <a href="#reference">Referenser</a>
-        <a href="#contact">Kontakt</a>
-        <a href="image/cv-ninnie-dahlstrom.pdf" download>Ladda ner CV</a>
+        <a href="#reference" data-i18n="mobileMenu.3">Referenser</a>
+        <a href="#contact" data-i18n="mobileMenu.4">Kontakt</a>
+        <a href="image/cv-ninnie-dahlstrom.pdf" download data-i18n="mobileMenu.5">Ladda ner CV</a>
     </div>
 
 </header>
@@ -113,29 +113,29 @@
 
 
 <!-- HERO: Samsung-låsskärmen -->
-<section class="lockscreen" aria-label="Introduktion">
+<section class="lockscreen" aria-label="Introduktion" data-i18n-attr="aria-label:main.1.aria-label">
     <div class="lock glass">
 
         <div class="lock-text">
             <p class="lock-date" id="heroDate">Stockholm</p>
             <h1><span class="lock-first">Ninnie</span> <span class="lock-last">Dahlström</span></h1>
-            <p class="hero-role">Systemutvecklare .NET • Stockholm</p>
+            <p class="hero-role" data-i18n="main.2">Systemutvecklare .NET • Stockholm</p>
 
             <!-- Aviseringen: skrivmaskinstexten fylls i av hero-typing.js -->
             <div class="notif">
                 <div>
-                    <span class="notif-title">Fokus just nu</span>
-                    <p id="skills-hero-text" class="skills-hero">Backend • C# • .NET • SQL • API-utveckling</p>
+                    <span class="notif-title" data-i18n="main.3">Fokus just nu</span>
+                    <p id="skills-hero-text" class="skills-hero" data-i18n="skills-hero-text.1">Backend • C# • .NET • SQL • API-utveckling</p>
                 </div>
             </div>
         </div>
 
         <div class="hero-image-wrapper">
-            <img src="image/portrait-ninnie-dahlstrom.webp" class="portrait" fetchpriority="high" alt="Porträttbild på Ninnie Dahlström" width="400" height="400">
+            <img src="image/portrait-ninnie-dahlstrom.webp" class="portrait" fetchpriority="high" alt="Porträttbild på Ninnie Dahlström" width="400" height="400" data-i18n-attr="alt:main.4.alt">
             <span class="color-icon">
                 🎨
-                <input type="color" id="glowDarkPicker" aria-label="Välj glödfärg för mörkt läge">
-                <input type="color" id="glowLightPicker" aria-label="Välj glödfärg för ljust läge">
+                <input type="color" id="glowDarkPicker" aria-label="Välj glödfärg för mörkt läge" data-i18n-attr="aria-label:glowDarkPicker.1.aria-label">
+                <input type="color" id="glowLightPicker" aria-label="Välj glödfärg för ljust läge" data-i18n-attr="aria-label:glowLightPicker.1.aria-label">
             </span>
         </div>
 
@@ -156,14 +156,14 @@
 <!-- OM MIG: profil i Kontakter -->
 <section id="about" class="oneui-section">
     <div class="oneui-head">
-        <h2><span class="accent">/</span> Om mig</h2>
+        <h2 data-i18n="about.1"><span class="accent">/</span> Om mig</h2>
     </div>
 
     <div class="profile">
         <div class="glass pcard">
             <img src="image/portrait-ninnie-dahlstrom.webp" alt="" width="128" height="128" loading="lazy">
             <h3>Ninnie Dahlström</h3>
-            <p>Systemutvecklare .NET · Stockholm</p>
+            <p data-i18n="about.2">Systemutvecklare .NET · Stockholm</p>
             <div class="pactions">
                 <a href="image/cv-ninnie-dahlstrom.pdf" download><span class="pa-icon pa-icon-logo" aria-hidden="true"><img src="image/logo-nd-dark.svg" alt="" width="34" height="34" class="pa-logo icon-img dark"><img src="image/logo-nd-light.svg" alt="" width="34" height="34" class="pa-logo icon-img light"></span>CV</a>
                 <a href="https://github.com/nninnie" target="_blank" rel="noopener noreferrer"><span class="pa-icon" aria-hidden="true"><span class="mask-icon mask-github" aria-hidden="true"></span></span>GitHub</a>
@@ -173,13 +173,13 @@
 
         <div>
             <div class="glass about-text">
-                <p>Jag är en junior systemutvecklare inom <span class="key-pink">.NET</span> under utbildning med fokus på backend, API-utveckling och fullstack. Jag arbetar med <span class="key-orange">C#</span>, SQL, CRUD och SOLID för att bygga strukturerade och skalbara lösningar, och kombinerar det med modern frontend för att skapa tydliga och användarvänliga gränssnitt.</p>
-                <p>Som <span class="key-purple">problemlösare</span> drivs jag av ren kod, smart arkitektur och att förstå hur system hänger ihop. Med intresse för <span class="key-blue">UX/UI</span>, AI och webbutveckling strävar jag efter att skapa lösningar som är både logiska, moderna och intuitiva.</p>
+                <p data-i18n="about.3">Jag är en junior systemutvecklare inom <span class="key-pink">.NET</span> under utbildning med fokus på backend, API-utveckling och fullstack. Jag arbetar med <span class="key-orange">C#</span>, SQL, CRUD och SOLID för att bygga strukturerade och skalbara lösningar, och kombinerar det med modern frontend för att skapa tydliga och användarvänliga gränssnitt.</p>
+                <p data-i18n="about.4">Som <span class="key-purple">problemlösare</span> drivs jag av ren kod, smart arkitektur och att förstå hur system hänger ihop. Med intresse för <span class="key-blue">UX/UI</span>, AI och webbutveckling strävar jag efter att skapa lösningar som är både logiska, moderna och intuitiva.</p>
             </div>
 
             <div class="glass prows">
-                <div class="prow"><span class="prow-icon" aria-hidden="true"><span class="glyph glyph-graduation-cap"></span></span><div><strong>Systemutvecklare .NET</strong><span>YH Akademin · 2026–2027</span></div></div>
-                <div class="prow"><span class="prow-icon" aria-hidden="true"><span class="glyph glyph-map-pin"></span></span><div><strong>Stockholm</strong><span>Plats</span></div></div>
+                <div class="prow"><span class="prow-icon" aria-hidden="true"><span class="glyph glyph-graduation-cap"></span></span><div><strong data-i18n="about.5">Systemutvecklare .NET</strong><span>YH Akademin · 2026–2027</span></div></div>
+                <div class="prow"><span class="prow-icon" aria-hidden="true"><span class="glyph glyph-map-pin"></span></span><div><strong>Stockholm</strong><span data-i18n="about.6">Plats</span></div></div>
             </div>
         </div>
     </div>
@@ -190,12 +190,12 @@
 <!-- KUNSKAPER: tre mappar på hemskärmen -->
 <section id="skills" class="oneui-section">
     <div class="oneui-head">
-        <h2><span class="accent">/</span> Kunskaper</h2>
+        <h2 data-i18n="skills.1"><span class="accent">/</span> Kunskaper</h2>
     </div>
 
     <!-- Glasramen runt korten, som datorn runt kontaktdelen -->
     <div class="oneui-frame glass">
-        <p class="oneui-intro">Det jag arbetar mest med inom <span class="key-pink">.NET</span>, webbutveckling och <span class="key-blue">UX/UI</span>.</p>
+        <p class="oneui-intro" data-i18n="skills.2">Det jag arbetar mest med inom <span class="key-pink">.NET</span>, webbutveckling och <span class="key-blue">UX/UI</span>.</p>
 
         <div class="folders">
             <div class="glass folder">
@@ -215,7 +215,7 @@
                     <li>Razor Pages</li>
                     <li>Identity</li>
                     <li>SQL</li>
-                    <li>Tester (MSTest)</li>
+                    <li data-i18n="skills.3">Tester (MSTest)</li>
                 </ul>
             </div>
 
@@ -229,13 +229,13 @@
                     <li><span class="skill-icon"><img src="image/skills/figma.svg" alt="" width="34" height="34"></span>UX/UI</li>
                 </ul>
                 <ul class="stack-chips">
-                    <li>Responsiv design</li>
-                    <li>Tillgänglighet (WCAG)</li>
+                    <li data-i18n="skills.4">Responsiv design</li>
+                    <li data-i18n="skills.5">Tillgänglighet (WCAG)</li>
                 </ul>
             </div>
 
             <div class="glass folder wide">
-                <div class="folder-head"><span class="folder-icon-box" aria-hidden="true"><span class="glyph glyph-wrench"></span></span><div><h3>Verktyg</h3></div></div>
+                <div class="folder-head"><span class="folder-icon-box" aria-hidden="true"><span class="glyph glyph-wrench"></span></span><div><h3 data-i18n="skills.6">Verktyg</h3></div></div>
                 <ul class="skill-apps">
                     <li><span class="skill-icon"><img src="image/skills/git.svg" alt="" width="34" height="34"></span>Git</li>
                     <li><span class="skill-icon"><span class="mask-icon mask-github" aria-hidden="true"></span></span>GitHub</li>
@@ -247,7 +247,7 @@
                 </ul>
                 <ul class="stack-chips">
                     <li>SOLID</li>
-                    <li>Designmönster</li>
+                    <li data-i18n="skills.7">Designmönster</li>
                     <li>Scrum</li>
                     <li>CI/CD</li>
                 </ul>
@@ -258,7 +258,7 @@
 
     <!-- Kurserna i eget kort. Fylls i av js/courses.js, status räknas ut från dagens datum -->
     <div class="glass edu-card">
-        <div class="edu-head"><strong>Kurser</strong><span>Systemutvecklare .NET · YH Akademin</span></div>
+        <div class="edu-head"><strong data-i18n="skills.8">Kurser</strong><span data-i18n="skills.9">Systemutvecklare .NET · YH Akademin</span></div>
         <ul class="edu-courses" id="courseList"></ul>
     </div>
 </section>
@@ -273,18 +273,18 @@
     <!-- Glasramen runt korten, som datorn runt kontaktdelen -->
     <div class="oneui-frame glass">
         <!-- Projektkorten skapas av projects.js -->
-        <div class="rail" id="projectsGrid" tabindex="0" aria-label="Projekt, scrolla i sidled"></div>
+        <div class="rail" id="projectsGrid" tabindex="0" aria-label="Projekt, scrolla i sidled" data-i18n-attr="aria-label:projectsGrid.1.aria-label"></div>
 
         <div class="rail-nav">
-            <button type="button" class="rail-btn" data-dir="-1" aria-label="Föregående projekt">‹</button>
-            <button type="button" class="rail-btn" data-dir="1" aria-label="Nästa projekt">›</button>
+            <button type="button" class="rail-btn" data-dir="-1" aria-label="Föregående projekt" data-i18n-attr="aria-label:portfolio.1.aria-label">‹</button>
+            <button type="button" class="rail-btn" data-dir="1" aria-label="Nästa projekt" data-i18n-attr="aria-label:portfolio.2.aria-label">›</button>
         </div>
 
         <!-- PROJECT MODAL -->
         <div id="projectModal" class="project-modal" role="dialog" aria-modal="true" aria-labelledby="projectTitle" aria-describedby="projectDescription">
             <div class="project-modal-content">
 
-                <button type="button" class="close-modal" aria-label="Stäng projektfönster">✕</button>
+                <button type="button" class="close-modal" aria-label="Stäng projektfönster" data-i18n-attr="aria-label:projectModal.1.aria-label">✕</button>
             
                 <div id="projectTech" class="project-tech"></div>
 
@@ -299,13 +299,13 @@
 
 
                 <div class="project-links">
-                    <a id="githubLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Öppna projekt GitHub">
+                    <a id="githubLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Öppna projekt GitHub" data-i18n-attr="aria-label:githubLink.1.aria-label">
                         <img class="icon-img dark" src="image/icons/GitHub-darkmode.png" alt="GitHub" width="20" height="20">
                         <img class="icon-img light" src="image/icons/GitHub.png" alt="GitHub" width="20" height="20">
                         GitHub
                     </a>
 
-                    <a id="demoLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Öppna projekt ReadMe">
+                    <a id="demoLink" href="#" target="_blank" rel="noopener noreferrer" aria-label="Öppna projekt ReadMe" data-i18n-attr="aria-label:demoLink.1.aria-label">
                         <img class="icon-img dark" src="image/icons/GitHub-darkmode.png" alt="ReadMe" width="20" height="20">
                         <img class="icon-img light" src="image/icons/GitHub.png" alt="ReadMe" width="20" height="20">
                         ReadMe
@@ -313,7 +313,7 @@
                 </div>
 
                 <!-- Visas i stället för länkarna när projektet har isPrivate: true -->
-                <p id="privateNote" class="private-note" hidden>🔒 Kod visas på begäran</p>
+                <p id="privateNote" class="private-note" hidden data-i18n="privateNote.1">🔒 Kod visas på begäran</p>
 
             </div>
         </div>
@@ -326,7 +326,7 @@
 <!-- REFERENSER: Meddelanden -->
 <section id="reference" class="oneui-section">
     <div class="oneui-head">
-        <h2><span class="accent">/</span> Referenser</h2>
+        <h2 data-i18n="reference.1"><span class="accent">/</span> Referenser</h2>
     </div>
 
     <div class="glass chat">
@@ -334,32 +334,32 @@
             <article class="msg">
                 <span class="msg-avatar av-1" aria-hidden="true">RO</span>
                 <div class="bubble">
-                    <blockquote><p>”Ninnie hade ett stort ansvar i butiken och höll alltid många bollar i luften utan att tappa någon. Hon är snabb, lösningsorienterad och har en naturlig känsla för både kunder och kollegor. En pålitlig medarbetare som gör hela teamet bättre.”</p></blockquote>
-                    <p class="msg-sign"><span class="sig">Robin Ollenberg</span>, Butikschef, ICA</p>
+                    <blockquote><p data-i18n="reference.2">”Ninnie hade ett stort ansvar i butiken och höll alltid många bollar i luften utan att tappa någon. Hon är snabb, lösningsorienterad och har en naturlig känsla för både kunder och kollegor. En pålitlig medarbetare som gör hela teamet bättre.”</p></blockquote>
+                    <p class="msg-sign" data-i18n="reference.3"><span class="sig">Robin Ollenberg</span>, Butikschef, ICA</p>
                 </div>
             </article>
 
             <article class="msg">
                 <span class="msg-avatar av-2" aria-hidden="true">JJ</span>
                 <div class="bubble">
-                    <blockquote><p>”Ninnie är smart, lugn och väldigt stabil i grupparbeten. Hon har en fin förmåga att se helheten, ta initiativ när det behövs och arbeta effektivt utan att stressa. Jag uppskattar hennes tydlighet och hur hon skapar trygghet genom sin överblick.”</p></blockquote>
-                    <p class="msg-sign"><span class="sig">Jill Jeginder Hilmersson</span>, Klasskamrat</p>
+                    <blockquote><p data-i18n="reference.4">”Ninnie är smart, lugn och väldigt stabil i grupparbeten. Hon har en fin förmåga att se helheten, ta initiativ när det behövs och arbeta effektivt utan att stressa. Jag uppskattar hennes tydlighet och hur hon skapar trygghet genom sin överblick.”</p></blockquote>
+                    <p class="msg-sign" data-i18n="reference.5"><span class="sig">Jill Jeginder Hilmersson</span>, Klasskamrat</p>
                 </div>
             </article>
 
             <article class="msg">
                 <span class="msg-avatar av-3" aria-hidden="true">LS</span>
                 <div class="bubble">
-                    <blockquote><p>”Ninnie är en trygg och närvarande person som alltid levererar, ofta med det lilla extra. Hon kombinerar professionalism med ödmjukhet och skapar förtroende genom sitt lugna och pålitliga sätt. Som klasskamrat har hon genomgående varit en stor tillgång i lärandet och någon man alltid kan räkna med.”</p></blockquote>
-                    <p class="msg-sign"><span class="sig">Lina Samuelsson</span>, Klasskamrat</p>
+                    <blockquote><p data-i18n="reference.6">”Ninnie är en trygg och närvarande person som alltid levererar, ofta med det lilla extra. Hon kombinerar professionalism med ödmjukhet och skapar förtroende genom sitt lugna och pålitliga sätt. Som klasskamrat har hon genomgående varit en stor tillgång i lärandet och någon man alltid kan räkna med.”</p></blockquote>
+                    <p class="msg-sign" data-i18n="reference.7"><span class="sig">Lina Samuelsson</span>, Klasskamrat</p>
                 </div>
             </article>
 
             <article class="msg">
                 <span class="msg-avatar av-4" aria-hidden="true">DM</span>
                 <div class="bubble">
-                    <blockquote><p>”Ninnie skötte fakturor, order och kundkontakt med hög precision och professionalism. Hon sätter sig snabbt in i nya system, tar initiativ och får saker gjorda. En trygg och självständig medarbetare som höjer kvaliteten i hela organisationen.”</p></blockquote>
-                    <p class="msg-sign"><span class="sig">David Marténg</span>, VD, Qualified Sales Sweden AB</p>
+                    <blockquote><p data-i18n="reference.8">”Ninnie skötte fakturor, order och kundkontakt med hög precision och professionalism. Hon sätter sig snabbt in i nya system, tar initiativ och får saker gjorda. En trygg och självständig medarbetare som höjer kvaliteten i hela organisationen.”</p></blockquote>
+                    <p class="msg-sign" data-i18n="reference.9"><span class="sig">David Marténg</span>, VD, Qualified Sales Sweden AB</p>
                 </div>
             </article>
         </div>
@@ -370,7 +370,7 @@
 <!-- CONTACT -->
 <section id="contact" class="contact-section" aria-labelledby="contactTitle">
 
-    <h2 id="contactTitle" class="contact-title"><span class="accent">/</span> Kontakt</h2>
+    <h2 id="contactTitle" class="contact-title" data-i18n="contactTitle.1"><span class="accent">/</span> Kontakt</h2>
 
     <div class="device-frame">
 
@@ -397,7 +397,7 @@
     </div>
 
     <div class="weather-right">
-        <span id="weatherDesc" class="desc">Laddar väder…</span>
+        <span id="weatherDesc" class="desc" data-i18n="weatherDesc.1">Laddar väder…</span>
         <span id="weatherCity" class="city">Stockholm</span>
     </div>
 
@@ -416,20 +416,20 @@
             -->
 
             <div class="lia-widget courses-widget">
-                <span class="lia-status"><span class="lia-glyph" aria-hidden="true"></span>Kurser före LIA</span>
+                <span class="lia-status" data-i18n="contact.1"><span class="lia-glyph" aria-hidden="true"></span>Kurser före LIA</span>
                 <ul class="course-list">
-                    <li><span>Testdriven utveckling</span><span class="lia-sub">30 nov – 25 dec</span></li>
-                    <li><span>Windows-appar</span><span class="lia-sub">28 dec – 5 feb</span></li>
-                    <li><span>Molntjänster</span><span class="lia-sub">8 feb – 5 mar</span></li>
+                    <li><span data-i18n="contact.2">Testdriven utveckling</span><span class="lia-sub" data-i18n="contact.3">30 nov – 25 dec</span></li>
+                    <li><span data-i18n="contact.4">Windows-appar</span><span class="lia-sub" data-i18n="contact.5">28 dec – 5 feb</span></li>
+                    <li><span data-i18n="contact.6">Molntjänster</span><span class="lia-sub" data-i18n="contact.7">8 feb – 5 mar</span></li>
                 </ul>
             </div>
         </div>
 
         <!-- SKRIVBORDSIKONER (bara laptop) -->
-        <nav class="desktop-icons" aria-label="Genvägar">
+        <nav class="desktop-icons" aria-label="Genvägar" data-i18n-attr="aria-label:contact.8.aria-label">
             <a href="image/cv-ninnie-dahlstrom.pdf" download class="desktop-icon"><span class="desktop-icon-img" aria-hidden="true"><img src="image/cv-thumb-dark.webp" alt="" width="28" height="40" class="cv-mini cv-mini-md icon-img dark"><img src="image/cv-thumb-light.webp" alt="" width="28" height="40" class="cv-mini cv-mini-md icon-img light"></span>CV.pdf</a>
-            <a href="#portfolio" class="desktop-icon"><span class="desktop-icon-img" aria-hidden="true"><img src="image/portfolio/bankapp-dark.webp" alt="" width="34" height="34" class="desk-thumb"></span>Projekt</a>
-            <a href="#about" class="desktop-icon"><span class="desktop-icon-img" aria-hidden="true"><img src="image/portrait-ninnie-dahlstrom.webp" alt="" width="34" height="34" class="desk-thumb desk-thumb-round" loading="lazy"></span>Om mig</a>
+            <a href="#portfolio" class="desktop-icon" data-i18n="contact.9"><span class="desktop-icon-img" aria-hidden="true"><img src="image/portfolio/bankapp-dark.webp" alt="" width="34" height="34" class="desk-thumb"></span>Projekt</a>
+            <a href="#about" class="desktop-icon" data-i18n="contact.10"><span class="desktop-icon-img" aria-hidden="true"><img src="image/portrait-ninnie-dahlstrom.webp" alt="" width="34" height="34" class="desk-thumb desk-thumb-round" loading="lazy"></span>Om mig</a>
         </nav>
         <!-- APP GRID -->
         
@@ -442,7 +442,7 @@
         <span class="icon-circle">
             <img src="image/icons/phone.svg" alt="">
         </span>
-        <span class="app-label">Telefon</span>
+        <span class="app-label" data-i18n="contact.11">Telefon</span>
     </a>
 
     <a href="sms:+46735704368" class="app-icon sms-link">
@@ -488,11 +488,11 @@
         <span class="app-label">GitHub</span>
     </a>
 
-    <button type="button" class="app-icon contact-app" aria-label="Kontaktformulär" aria-haspopup="dialog" aria-controls="contactCard">
+    <button type="button" class="app-icon contact-app" aria-label="Kontaktformulär" aria-haspopup="dialog" aria-controls="contactCard" data-i18n-attr="aria-label:contact.12.aria-label">
         <span class="icon-circle">
             <img src="image/icons/Contact.svg" alt="">
         </span>
-        <span class="app-label">Kontakt</span>
+        <span class="app-label" data-i18n="contact.13">Kontakt</span>
     </button>
 
 </div>
@@ -511,14 +511,14 @@
     <div id="contactCard" class="contact-popup" role="dialog" aria-modal="true" aria-labelledby="contactCardTitle" hidden>
         <div class="contact-card">
 
-            <button type="button" class="close-popup" aria-label="Stäng formuläret">✕</button>
+            <button type="button" class="close-popup" aria-label="Stäng formuläret" data-i18n-attr="aria-label:contactCard.1.aria-label">✕</button>
 
-            <h3 id="contactCardTitle">Skicka ett meddelande</h3>
+            <h3 id="contactCardTitle" data-i18n="contactCardTitle.1">Skicka ett meddelande</h3>
 
             <form id="contactForm" action="https://formsubmit.co/ajax/ninnie_dahlstrom@hotmail.com" method="POST" novalidate>
 
                 <div class="input-group">
-                    <label for="name" class="input-label">
+                    <label for="name" class="input-label" data-i18n="contactForm.1">
                         <span class="field-glyph glyph-user" aria-hidden="true"></span>
                         Namn
                     </label>
@@ -527,7 +527,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="email" class="input-label">
+                    <label for="email" class="input-label" data-i18n="contactForm.2">
                         <span class="field-glyph glyph-mail" aria-hidden="true"></span>
                         E-post
                     </label>
@@ -536,7 +536,7 @@
                 </div>
 
                 <div class="input-group">
-                    <label for="message" class="input-label">
+                    <label for="message" class="input-label" data-i18n="contactForm.3">
                         <span class="field-glyph glyph-message" aria-hidden="true"></span>
                         Meddelande
                     </label>
@@ -549,7 +549,7 @@
                 <input type="hidden" name="_subject" value="Nytt meddelande via nninnie.se">
                 <input type="hidden" name="_template" value="table">
 
-                <button type="submit" class="btn-send">
+                <button type="submit" class="btn-send" data-i18n="contactForm.4">
                     Skicka
                     <span class="field-glyph glyph-send" aria-hidden="true"></span>
                 </button>
@@ -571,14 +571,14 @@
 
 <!-- FOOTER: en enkel glasrad -->
 <footer class="oneui-footer">
-    <p class="footer-credit glass">
+    <p class="footer-credit glass" data-i18n="footer.1">
         <span class="copy-symbol">©</span> Designad &amp; utvecklad av <span class="name">Ninnie Dahlström</span>
     </p>
 </footer>
 
 <!-- type="module" = ES-moduler (import/export) och körs efter att sidan laddats -->
 <!-- Pilen som följer med och tar en till nästa sektion (styrs av js/scroll.js) -->
-<button type="button" class="next-section is-hidden" id="nextSection" aria-label="Till nästa sektion"><span class="swipe-arrow" aria-hidden="true"></span></button>
+<button type="button" class="next-section is-hidden" id="nextSection" aria-label="Till nästa sektion" data-i18n-attr="aria-label:nextSection.1.aria-label"><span class="swipe-arrow" aria-hidden="true"></span></button>
 
 <script type="module" src="js/main.js"></script>
 

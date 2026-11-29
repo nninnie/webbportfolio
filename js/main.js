@@ -5,6 +5,7 @@
    type="module" i HTML gör att filen körs först när sidan laddats (som defer).
    ========================================================= */
 
+import { initLanguage } from "./i18n.js";
 import { initTheme } from "./theme.js";
 import { initWeather } from "./weather.js";
 import { initDeviceClock } from "./device-clock.js";
@@ -16,6 +17,7 @@ import { initCourses } from "./courses.js";
 import { initReveal } from "./reveal.js";
 import { initScroll } from "./scroll.js";
 
+initLanguage();    // först, så att texterna är rätt innan resten startar
 initTheme();
 initWeather();      // async – sidan väntar inte på vädret
 initDeviceClock();

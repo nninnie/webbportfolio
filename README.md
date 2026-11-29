@@ -1,6 +1,6 @@
 # 🌐 WebbPortfolio - Ninnie Dahlström
 
-**Live:** https://nninnie.se · **Kod:** https://github.com/nninnie/webbportfolio · **English version:** https://nninnie.se/index-en.html
+**Live:** https://nninnie.se · **Kod:** https://github.com/nninnie/webbportfolio · **English version:** https://www.nninnie.se/?lang=en
 
 <p align="center">
   <img src="image/readme-image.png" alt="Webbportfolio i mörkt och ljust läge" width="1100"/>
@@ -23,9 +23,11 @@ Portfolion visar vem jag är, vad jag kan, mina projekt, referenser och hur man 
 - Färgen sätts i CSS-variabeln `--glow` och ändras direkt på hela sidan
 
 ### 🌐 Svenska och engelska
-- Svensk version (`index.html`) och engelsk version (`index-en.html`)
-- Språkknappen växlar mellan sidorna
-- `utils.js` läser av vilken sida som visas, och modulerna väljer rätt texter (väder, projekt, formulär, datum)
+- En enda sida (`index.html`) med svensk text direkt i HTML
+- Element med `data-i18n="nyckel"` får sin engelska text från ordlistan i `js/i18n.js`
+- Språkknappen sparar valet i webbläsaren, och `?lang=en` i länken öppnar den engelska versionen direkt
+- `utils.js` läser av språket, och modulerna väljer rätt texter (väder, projekt, formulär, datum, CV)
+- `index-en.html` skickar bara vidare till `index.html?lang=en`, så att gamla länkar fungerar
 - Dold `<select>` med label för skärmläsare
 
 ### 🌦️ Väder (Open-Meteo API)
@@ -85,6 +87,7 @@ Portfolion visar vem jag är, vad jag kan, mina projekt, referenser och hur man 
 | Modul | Ansvar |
 |---|---|
 | `main.js` | Startar alla moduler |
+| `i18n.js` | Ordlistan med engelska texter och språkbytet på sidan |
 | `utils.js` | Gemensamma hjälpfunktioner, till exempel `isEnglishPage` och `setText` |
 | `theme.js` | Mörkt/ljust läge, språkknapp, glödfärg och CV per språk och tema |
 | `weather.js` | Hämtar och visar väder från Open-Meteo |
@@ -150,8 +153,8 @@ Samma resultat för den engelska sidan.
 
 ```
 webbportfolio/
-├── index.html          # svensk version
-├── index-en.html       # engelsk version
+├── index.html          # hela sidan (svenska och engelska)
+├── index-en.html       # skickar vidare till index.html?lang=en
 ├── css/                # en fil per sektion (ordningen spelar roll)
 │   ├── base.css        # variabler, typsnitt, body
 │   ├── navbar.css · hero.css · about.css · skills.css
@@ -161,7 +164,7 @@ webbportfolio/
 │   └── theme-light.css # ljust tema, laddas sist
 ├── js/                 # ES-moduler
 │   ├── main.js         # startpunkt
-│   ├── utils.js · theme.js · weather.js · device-clock.js
+│   ├── i18n.js · utils.js · theme.js · weather.js · device-clock.js
 │   └── navbar.js · hero-typing.js · contact.js · projects.js
 ├── image/
 │   ├── icons/          # ikoner i kontaktdelen
