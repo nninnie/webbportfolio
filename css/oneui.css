@@ -3191,3 +3191,23 @@ body.light .rail-dots span {
         display: none;
     }
 }
+
+/* Om mig på mobil: porträtt, namn och titel finns redan i hero,
+   så här blir det bara en smal rad med CV, GitHub och LinkedIn */
+@media (max-width: 767px) {
+    .pcard > img,
+    .pcard > h3,
+    .pcard > p {
+        display: none;
+    }
+
+    .pcard {
+        padding: 14px 16px;
+        min-height: 0;
+    }
+
+    .pcard .pactions {
+        margin: 0;
+        justify-content: space-around;
+    }
+}
