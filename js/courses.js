@@ -50,4 +50,14 @@ export function initCourses() {
             <span class="course-date">${period(course)}</span>
         </li>`;
     }).join("");
+
+    // Framstegsmätare: hur många kurser som är klara
+    const done = COURSES.filter((c) => statusFor(c, today) === "done").length;
+    const percent = Math.round((done / COURSES.length) * 100);
+    const text = isEnglishPage ? `${done} of ${COURSES.length} completed` : `${done} av ${COURSES.length} klara`;
+    const progress = document.createElement("div");
+    progress.className = "course-progress";
+    progress.innerHTML = `<span class="course-progress-text">${text}</span>
+        <span class="course-progress-bar"><span style="width: ${percent}%"></span></span>`;
+    list.before(progress);
 }
