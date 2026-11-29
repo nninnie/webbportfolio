@@ -99,4 +99,23 @@ export function initScroll() {
     window.addEventListener("scroll", () => requestAnimationFrame(updateArrow), { passive: true });
     window.addEventListener("resize", updateArrow);
     updateArrow();
+
+    // Den sektion man står i markeras i menyn (tunn gradientlinje under länken)
+    const links = document.querySelectorAll('.nav-links a[href^="#"], .mobile-menu a[href^="#"]');
+    const sections = SECTION_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    if (!("IntersectionObserver" in window) || !sections.length) return;
+
+    const markActive = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (!entry.isIntersecting) return;
+            links.forEach((link) => {
+                const active = link.getAttribute("href") === "#" + entry.target.id;
+                link.classList.toggle("is-active", active);
+                if (active) link.setAttribute("aria-current", "true");
+                else link.removeAttribute("aria-current");
+            });
+        });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+
+    sections.forEach((section) => markActive.observe(section));
 }

@@ -252,9 +252,29 @@ function initProjectRail() {
         buttons[1].disabled = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
     }
 
-    rail.addEventListener("scroll", () => requestAnimationFrame(updateButtons), { passive: true });
-    window.addEventListener("resize", updateButtons);
+    // Prickar under raden som visar var man är, som sidindikatorn i One UI
+    const dots = document.createElement("div");
+    dots.className = "rail-dots";
+    dots.setAttribute("aria-hidden", "true");
+    rail.after(dots);
+
+    function updateDots() {
+        const cards = rail.querySelectorAll(".win");
+        if (dots.children.length !== cards.length) {
+            dots.innerHTML = "<span></span>".repeat(cards.length);
+        }
+        const card = cards[0];
+        const step = card ? card.getBoundingClientRect().width + 22 : rail.clientWidth;
+        const atEnd = rail.scrollLeft + rail.clientWidth >= rail.scrollWidth - 2;
+        const index = atEnd ? cards.length - 1 : Math.round(rail.scrollLeft / step);
+        [...dots.children].forEach((dot, i) => dot.classList.toggle("active", i === index));
+    }
+
+    rail.addEventListener("scroll", () => requestAnimationFrame(() => { updateButtons(); updateDots(); }), { passive: true });
+    window.addEventListener("resize", () => { updateButtons(); updateDots(); });
     updateButtons();
+    updateDots();
+    new MutationObserver(updateDots).observe(rail, { childList: true });
 }
 
 

@@ -3013,3 +3013,72 @@ body:not(.light) .course.done .course-dot::before {
 body:not(.light) .msg-avatar {
     color: #e0e4ff;
 }
+
+/* =========================================================
+   🪄 SISTA DETALJERNA: HOVER, AKTIV LÄNK OCH PRICKAR
+   ========================================================= */
+
+/* Ikonerna lyfts lite och glöder mer när man håller musen över dem */
+.skill-icon,
+.folder-icon-box,
+.prow-icon,
+.win-icon,
+.desktop-icon-img {
+    transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+@media (hover: hover) {
+    li:hover > .skill-icon,
+    .folder:hover .folder-icon-box,
+    .folder-head:hover .folder-icon-box,
+    .prow:hover .prow-icon,
+    .win:hover .win-icon,
+    .desktop-icon:hover .desktop-icon-img {
+        transform: translateY(-2px);
+        filter: brightness(1.12) drop-shadow(0 6px 12px var(--glyph-glow));
+    }
+}
+
+/* Aktiv länk i menyn: tunn gradientlinje under */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a.is-active::after {
+    left: 15%;
+    width: 70%;
+    background: var(--glyph-gradient);
+    box-shadow: 0 0 8px var(--glyph-glow);
+}
+
+/* Prickar under projektraden */
+.rail-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 16px;
+}
+
+.rail-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.22);
+    transition: width 0.3s ease, background 0.3s ease;
+}
+
+body.light .rail-dots span {
+    background: rgba(219, 39, 119, 0.22);
+}
+
+.rail-dots span.active {
+    width: 22px;
+    background: var(--glyph-gradient);
+    box-shadow: 0 0 8px var(--glyph-glow);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .skill-icon, .folder-icon-box, .prow-icon, .win-icon, .desktop-icon-img, .rail-dots span {
+        transition: none;
+    }
+}
