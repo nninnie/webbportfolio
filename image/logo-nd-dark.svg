@@ -1,14 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <!-- ND-logga för mörkt läge: vitt N -->
+  <!-- Favicon: ND-monogram i tunn, elegant stil. Transparent bakgrund.
+       Gradient i sidans färger från mörkt läge: blått till lila. -->
   <defs>
-    <linearGradient id="d" x1="0" y1="1" x2="1" y2="0">
-      <stop offset="0" stop-color="#9F4DFF"/>
-      <stop offset="0.55" stop-color="#ff00c8"/>
-      <stop offset="1" stop-color="#FF7A00"/>
+    <linearGradient id="nd" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#2f6bff"/>
+      <stop offset="0.4" stop-color="#4DA3FF"/>
+      <stop offset="0.75" stop-color="#7b6bff"/>
+      <stop offset="1" stop-color="#9F4DFF"/>
     </linearGradient>
   </defs>
-  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
-    <path stroke="#F4F4F6" d="M6 50 V14 L28 50 V14" stroke-width="4"/>
-    <path d="M38 17 V47 H43 C60 47 60 17 43 17 Z" stroke="url(#d)" stroke-width="7"/>
+  <g fill="none" stroke="url(#nd)" stroke-width="2.6" stroke-linecap="butt" stroke-linejoin="miter">
+    <path d="M9 52 V12 L29 52 V12"/>
+    <path d="M37 12 V52 H41 C59 52 59 12 41 12 Z"/>
   </g>
 </svg>
