@@ -1,6 +1,6 @@
 /* -----------------------------------------
    🧭 SCROLL – hopp till sektionerna och pilen som följer med
-   Varje sektion har 40vh luft ovanför rubriken. Vanliga #-länkar
+   Varje sektion har luft ovanför rubriken (40vh, 12vh på mobil). Vanliga #-länkar
    hamnar därför i luften. Här räknar vi i stället från rubriken
    och centrerar sektionen på skärmen.
 ----------------------------------------- */
@@ -78,8 +78,17 @@ export function initScroll() {
     const hero = document.querySelector(".lockscreen");
     if (!arrow) return;
 
+    // Pilen döljs när den skulle hamna ovanpå ett kort eller en rubrik
+    function coversContent() {
+        const box = arrow.getBoundingClientRect();
+        const x = box.left + box.width / 2;
+        const y = box.top + box.height / 2;
+        return document.elementsFromPoint(x, y)
+            .some((el) => el !== arrow && !arrow.contains(el) && el.closest(".glass, .oneui-head, .contact-title, .device-frame, .lock"));
+    }
+
     function updateArrow() {
-        arrow.classList.toggle("is-hidden", !nextSection());
+        arrow.classList.toggle("is-hidden", !nextSection() || coversContent());
     }
 
     arrow.addEventListener("click", () => {

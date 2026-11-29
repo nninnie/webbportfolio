@@ -2070,3 +2070,650 @@ body.light .lock .color-icon {
     border-radius: 0;
     object-fit: contain;
 }
+
+/* Ljust läge: GitHub och LinkedIn i Om mig blir blå som i mörkt läge,
+   och knapparna får mer glas och en svag glöd */
+body.light .pactions .pa-icon {
+    color: #2563eb;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    box-shadow: var(--chip-shadow);
+}
+
+body.light .pactions .pa-icon.pa-icon-logo {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+/* ND-loggan får en svag glöd så att den syns mot den ljusa bakgrunden */
+body.light .pa-icon img.pa-logo {
+    filter: drop-shadow(0 2px 6px rgba(37, 99, 235, 0.25));
+}
+
+/* Ikonerna är span-element, och en äldre regel färgar alla span mörka i ljust läge */
+body.light .pactions .pa-icon .mask-icon {
+    color: #2563eb;
+}
+
+
+/* =========================================================
+   🔷 SAMMA BLÅ LINJE I BÅDA LÄGENA
+   "/" och appikonerna i ljust läge matchar mörkt läge: blått till lila,
+   med en mjukare glöd.
+   ========================================================= */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    background: linear-gradient(170deg, #4DA3FF 0%, #2563eb 55%, #5b45e0 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.3));
+}
+
+body.light {
+    --app-icon: linear-gradient(150deg, #4DA3FF 0%, #2563eb 50%, #5b45e0 100%);
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        inset 0 -6px 10px -6px rgba(20, 30, 90, 0.35),
+        0 6px 14px -6px rgba(37, 99, 235, 0.45);
+}
+
+/* =========================================================
+   Om mig: GitHub och LinkedIn utan ringar, lika stora som ND-loggan,
+   och en subtil glöd vid hovring
+   ========================================================= */
+.pactions .pa-icon,
+body.light .pactions .pa-icon,
+.pactions a:hover .pa-icon {
+    width: 44px;
+    height: 44px;
+    background: none;
+    border: none;
+    box-shadow: none;
+    font-size: 34px;
+}
+
+.pactions .pa-icon .mask-icon {
+    width: 34px;
+    height: 34px;
+    color: #4DA3FF;
+}
+
+body.light .pactions .pa-icon .mask-icon {
+    color: #2563eb;
+}
+
+.pactions a .pa-icon {
+    transition: transform 0.25s ease, filter 0.25s ease;
+}
+
+.pactions a:hover .pa-icon,
+.pactions a:focus-visible .pa-icon {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 8px rgba(77, 163, 255, 0.45));
+}
+
+/* Ljust läge: ingen gammal lila text-skugga eller glödanimation bakom det blå snedstrecket */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    text-shadow: none;
+    animation: none;
+    filter: drop-shadow(0 0 6px rgba(37, 99, 235, 0.3));
+}
+
+
+/* =========================================================
+   ✨ PREMIUM ÖVERLAG
+   ========================================================= */
+
+/* "/" i ljust läge: blå glöd i flera lager, som i mörkt läge */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    filter:
+        drop-shadow(0 0 3px rgba(77, 163, 255, 0.55))
+        drop-shadow(0 0 10px rgba(37, 99, 235, 0.45))
+        drop-shadow(0 0 22px rgba(91, 69, 224, 0.3));
+}
+
+/* Mjuk intoning när sektionerna kommer in i bild (js/reveal.js) */
+.reveal-ready .oneui-section .oneui-head,
+.reveal-ready .oneui-section .glass,
+.reveal-ready .contact-section .contact-title,
+.reveal-ready .contact-section .device-frame {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.reveal-ready .is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+/* Glaskorten svävar: tunn ljuskant upptill och mjukare, djupare skugga */
+.glass {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.12),
+        inset 0 0 0 1px rgba(255, 255, 255, 0.02),
+        0 30px 60px -32px rgba(0, 0, 0, 0.75),
+        0 0 40px -20px color-mix(in srgb, var(--glow) 25%, transparent);
+}
+
+body.light .glass {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        0 24px 50px -30px rgba(80, 40, 120, 0.28),
+        0 0 40px -24px rgba(37, 99, 235, 0.18);
+}
+
+/* Lugnare typografi: tätare rubriker, luftigare och mjukare brödtext */
+.oneui-head h2,
+.contact-section .contact-title {
+    letter-spacing: -0.02em;
+}
+
+.about-text p,
+.edu-courses {
+    line-height: 1.75;
+}
+
+body.light .about-text p,
+body.light .bubble blockquote p,
+body.light .win-meta p {
+    color: #3b3445;
+}
+
+/* "/" i ljust läge: lila med lila glöd */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    background: linear-gradient(170deg, #c58bff 0%, #9F4DFF 55%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter:
+        drop-shadow(0 0 3px rgba(197, 139, 255, 0.6))
+        drop-shadow(0 0 10px rgba(159, 77, 255, 0.45))
+        drop-shadow(0 0 22px rgba(124, 58, 237, 0.3));
+}
+
+/* Ljust läge: appikonerna rosa till lila igen, med samma premiumdjup */
+body.light {
+    --app-icon: linear-gradient(150deg, #b46bff 0%, #e04cf0 50%, #ff5fb4 100%);
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        inset 0 -6px 10px -6px rgba(110, 0, 90, 0.35),
+        0 6px 16px -6px rgba(224, 76, 240, 0.5);
+}
+
+/* =========================================================
+   💎 GLAS OCH FÄRGER, ONE UI-STIL
+   ========================================================= */
+
+/* Ljust läge: mjukare lila-rosa appikoner */
+body.light {
+    --app-icon: linear-gradient(150deg, #f9a8d4 0%, #ec4899 55%, #a855f7 100%);
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.65),
+        inset 0 -6px 10px -6px rgba(76, 29, 149, 0.35),
+        0 6px 16px -6px rgba(236, 72, 153, 0.45);
+}
+
+/* Riktigt glas på korten i ljust läge */
+body.light .glass {
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.38));
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.95),
+        inset 0 -1px 0 rgba(139, 92, 246, 0.08),
+        0 24px 50px -28px rgba(91, 33, 182, 0.35);
+}
+
+/* Varmare, dyrare text i ljust läge */
+body.light .about-text p,
+body.light .bubble blockquote p,
+body.light .win-meta p {
+    color: #3a2a48;
+}
+
+/* Kontaktformuläret: vita linjeikoner i glödfärg, glasfält och gradientknapp */
+.field-glyph {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    background: #4DA3FF;
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat;
+    transform: translateY(2px);
+}
+
+.glyph-user { --icon: url("../image/icons/lucide/user.svg"); }
+.glyph-mail { --icon: url("../image/icons/lucide/mail.svg"); }
+.glyph-message { --icon: url("../image/icons/lucide/message-square.svg"); }
+.glyph-send { --icon: url("../image/icons/lucide/send.svg"); }
+
+.btn-send .field-glyph {
+    background: #ffffff;
+    margin-left: 0.4rem;
+    transform: none;
+}
+
+.contact-card input,
+.contact-card textarea {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+body.light .contact-card input,
+body.light .contact-card textarea {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(139, 92, 246, 0.2);
+}
+
+.contact-card input:focus,
+.contact-card textarea:focus {
+    outline: none;
+    border-color: var(--glow);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--glow) 22%, transparent);
+}
+
+.contact-card .btn-send {
+    background: var(--gloss), var(--app-icon);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    box-shadow: var(--app-icon-shadow);
+    color: #ffffff;
+    font-weight: 500;
+}
+
+body.light .field-glyph {
+    background: #8b5cf6;
+}
+
+body.light .btn-send .field-glyph {
+    background: #ffffff;
+}
+
+/* Mörkt läge: appikonerna mest blå med lite lila */
+:root {
+    --app-icon: linear-gradient(150deg, #437ff0 0%, #5150e0 50%, #8d6ef2 100%);
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.45),
+        inset 0 -6px 10px -6px rgba(0, 0, 0, 0.45),
+        0 6px 14px -6px rgba(37, 99, 235, 0.55);
+}
+
+/* GitHub och LinkedIn i Om mig: samma blå till lila gradient som ND-loggan */
+.pactions .pa-icon .mask-icon {
+    background: linear-gradient(150deg, #1e3a8a 0%, #4DA3FF 50%, #7c3aed 100%);
+}
+
+body.light .pactions .pa-icon .mask-icon {
+    background: linear-gradient(150deg, #1d4ed8 0%, #2563eb 35%, #5b45e0 70%, #7c3aed 100%);
+}
+
+/* Ljust läge: samma mörkblå → ljusblå → lila som i mörkt läge, med en mjuk glöd */
+body.light .pactions .pa-icon .mask-icon {
+    background: linear-gradient(150deg, #1e3a8a 0%, #3b82f6 50%, #7c3aed 100%);
+}
+
+body.light .pactions .pa-icon {
+    filter: drop-shadow(0 3px 8px rgba(91, 69, 224, 0.28));
+}
+
+/* ND-loggan i ljust läge: ingen ljus cirkel bakom */
+body.light .pactions .pa-icon.pa-icon-logo {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+body.light .pactions .pa-icon.pa-icon-logo {
+    filter: none;
+}
+
+/* Mörkt läge: ikonerna poppar med en tydligare blå-lila glöd */
+:root {
+    --app-icon-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.5),
+        inset 0 -6px 10px -6px rgba(30, 10, 80, 0.45),
+        0 6px 18px -6px rgba(99, 102, 241, 0.7);
+}
+
+/* =========================================================
+   🔟 SISTA FINISHEN
+   ========================================================= */
+
+/* Kurser: framstegsmätare */
+.course-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin: 0 0 1rem;
+    font-size: 0.85rem;
+}
+
+.course-progress-bar {
+    flex: 1;
+    height: 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    overflow: hidden;
+}
+
+body.light .course-progress-bar {
+    background: rgba(139, 92, 246, 0.12);
+}
+
+.course-progress-bar span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: var(--app-icon);
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.6);
+}
+
+/* Hero: LinkedIn och GitHub i samma gradient som i Om mig */
+.lock-shortcuts .mask-icon {
+    width: 24px;
+    height: 24px;
+    background: linear-gradient(150deg, #1e3a8a 0%, #4DA3FF 50%, #7c3aed 100%);
+}
+
+body.light .lock-shortcuts .mask-icon {
+    background: linear-gradient(150deg, #1e3a8a 0%, #3b82f6 50%, #7c3aed 100%);
+}
+
+/* =========================================================
+   🧊 TONAT GLAS PÅ ALLA APPIKONER
+   Samma form överallt (rundad fyrkant, One UI) och halvgenomskinlig
+   färg, så att bakgrunden syns igenom som på kunskapsikonerna.
+   Den vita symbolen får en svag glöd och är det som poppar.
+   ========================================================= */
+:root {
+    --tint-icon: linear-gradient(150deg, rgba(79, 143, 247, 0.42) 0%, rgba(90, 92, 236, 0.38) 50%, rgba(154, 124, 248, 0.42) 100%);
+    --tint-border: rgba(255, 255, 255, 0.22);
+    --tint-glow: rgba(110, 120, 255, 0.85);
+}
+
+body.light {
+    --tint-icon: linear-gradient(150deg, rgba(244, 114, 182, 0.85) 0%, rgba(236, 72, 153, 0.75) 50%, rgba(168, 85, 247, 0.75) 100%);
+    --tint-border: rgba(255, 255, 255, 0.8);
+    --tint-glow: rgba(236, 72, 153, 0.6);
+}
+
+.win-icon,
+.folder-icon-box,
+.prow-icon,
+.course.done .course-dot,
+.contact-card .btn-send {
+    background: var(--tint-icon);
+    border: 1px solid var(--tint-border);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 16px -8px var(--tint-glow);
+}
+
+/* Samma rundade fyrkant som de andra ikonerna */
+.win-icon {
+    border-radius: 11px;
+}
+
+/* Den vita symbolen poppar med en svag glöd */
+.win-icon > *,
+.folder-icon-box .glyph,
+.prow-icon .glyph {
+    filter: drop-shadow(0 0 4px var(--tint-glow));
+}
+
+/* =========================================================
+   🌸 LJUST LÄGE: ROSA, ORANGE OCH LILA – INGET BLÅTT
+   ========================================================= */
+
+/* "/" får en liten, ren glöd på själva strecket i stället för ett suddigt sken */
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    background: linear-gradient(170deg, #f472b6 0%, #ec4899 50%, #a855f7 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    filter: drop-shadow(0 0 4px rgba(236, 72, 153, 0.45));
+}
+
+/* Blå detaljer blir rosa till lila */
+body.light .key-blue {
+    color: #c026d3 !important;
+}
+
+body.light .pactions .pa-icon .mask-icon,
+body.light .lock-shortcuts .mask-icon {
+    background: linear-gradient(150deg, #db2777 0%, #ec4899 50%, #a855f7 100%);
+}
+
+body.light .pactions .pa-icon {
+    filter: drop-shadow(0 3px 8px rgba(236, 72, 153, 0.25));
+}
+
+/* Menyn: bara "Ladda ner CV" har färg */
+body.light .nav-links a[href*="portfolio"],
+body.light .mobile-menu a[href*="portfolio"] {
+    color: inherit;
+}
+
+/* Referenserna: samma tonade glas som appikonerna (runda, för det är personer) */
+.msg-avatar.av-1,
+.msg-avatar.av-2,
+.msg-avatar.av-3,
+.msg-avatar.av-4,
+.msg-avatar.av-group {
+    background: var(--tint-icon);
+    border: 1px solid var(--tint-border);
+    backdrop-filter: blur(10px) saturate(160%);
+    -webkit-backdrop-filter: blur(10px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 6px 16px -8px var(--tint-glow);
+    color: #ffffff;
+}
+
+/* "Fokus just nu": samma tonade glasruta som de andra appikonerna, vit symbol */
+.notif-title::before,
+body.light .notif-title::before,
+body:not(.light) .notif-title::before {
+    border-radius: 8px;
+    color: #ffffff;
+    background: var(--tint-icon);
+    border: 1px solid var(--tint-border);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 4px 12px -6px var(--tint-glow);
+    text-shadow: 0 0 4px var(--tint-glow);
+}
+
+/* ND, GitHub och LinkedIn: ingen ring bakom, samma mjuka glöd på alla tre */
+.pactions .pa-icon,
+.pactions .pa-icon.pa-icon-logo,
+.pa-icon img.pa-logo,
+body.light .pa-icon img.pa-logo {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.pactions .pa-icon,
+.pactions .pa-icon.pa-icon-logo {
+    filter: drop-shadow(0 2px 8px var(--tint-glow));
+}
+
+.pa-icon img.pa-logo,
+body.light .pa-icon img.pa-logo,
+body.light .pactions .pa-icon.pa-icon-logo {
+    filter: none;
+}
+
+body.light .pactions .pa-icon,
+body.light .pactions .pa-icon.pa-icon-logo {
+    filter: drop-shadow(0 2px 8px rgba(236, 72, 153, 0.3));
+}
+
+/* Den gamla glasoskärpan ritade en rund ring bakom ikonerna i Om mig */
+.pactions .pa-icon,
+body.light .pactions .pa-icon {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+/* Mobil: mindre tomrum mellan sektionerna (dator behåller 40vh) */
+@media (max-width: 767px) {
+    .oneui-section,
+    .contact-section {
+        padding-top: 12vh;
+        padding-bottom: 0;
+    }
+}
+
+/* =========================================================
+   🖤 APPIKONERNA SOM MÖRKT GLAS (val C)
+   Samma glasruta som kunskapsikonerna. Färgen sitter i symbolen
+   (gradient med svag glöd) i stället för i rutan.
+   ========================================================= */
+:root {
+    --glyph-gradient: linear-gradient(150deg, #4DA3FF 0%, #7b6bff 55%, #b28bff 100%);
+    --glyph-glow: rgba(110, 120, 255, 0.7);
+}
+
+body.light {
+    --glyph-gradient: linear-gradient(150deg, #f472b6 0%, #ec4899 50%, #a855f7 100%);
+    --glyph-glow: rgba(236, 72, 153, 0.45);
+}
+
+.win-icon,
+.folder-icon-box,
+.prow-icon {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 8px 20px -10px rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.5));
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 1),
+        0 8px 18px -10px rgba(236, 72, 153, 0.35);
+}
+
+.prow-icon .glyph,
+.folder-icon-box .glyph,
+.win-icon .proj-glyph {
+    width: 20px;
+    height: 20px;
+    background: var(--glyph-gradient);
+    filter: drop-shadow(0 0 6px var(--glyph-glow));
+}
+
+.folder-icon-box .glyph {
+    width: 18px;
+    height: 18px;
+}
+
+/* Mer luft under rubrikerna i kunskapskorten (Backend, Frontend, Verktyg) */
+.folder-head {
+    gap: 12px;
+    margin-bottom: 26px;
+}
+
+/* Kursbockarna: samma mörka glas som appikonerna, bocken i gradient */
+.course.done .course-dot {
+    width: 20px;
+    height: 20px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.10), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+body.light .course.done .course-dot {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.55));
+    border: 1px solid rgba(255, 255, 255, 0.95);
+    box-shadow: 0 3px 8px -4px rgba(236, 72, 153, 0.35);
+}
+
+.course.done .course-dot::before {
+    font-size: 11px;
+    background: var(--glyph-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 0 4px var(--glyph-glow));
+}
+
+.course.next .course-dot {
+    width: 20px;
+    height: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+body.light .course.next .course-dot {
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+/* Framstegsmätaren i samma gradient som symbolerna */
+.course-progress-bar span {
+    background: var(--glyph-gradient);
+    box-shadow: 0 0 10px var(--glyph-glow);
+}
+
+/* Ljust läge: samma premiumdjup som mörkt läge – rosatonat glas med kant och skugga */
+body.light {
+    --glyph-gradient: linear-gradient(150deg, #ec4899 0%, #db2777 45%, #9333ea 100%);
+    --glyph-glow: rgba(219, 39, 119, 0.35);
+}
+
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon,
+body.light .course.done .course-dot {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(253, 226, 240, 0.75) 100%);
+    border: 1px solid rgba(236, 72, 153, 0.22);
+    box-shadow:
+        inset 0 1px 0 #ffffff,
+        inset 0 -2px 6px -2px rgba(236, 72, 153, 0.18),
+        0 8px 18px -8px rgba(190, 24, 93, 0.4);
+}
+
+/* Bocken lite större och tydligare i båda lägena */
+.course.done .course-dot::before {
+    font-size: 12px;
+    font-weight: 900;
+}
+
+/* Menyn i ljust läge: Portfolio ser ut som de andra länkarna */
+body.light .nav-links a[href*="portfolio"],
+body.light .mobile-menu a[href*="portfolio"] {
+    font-weight: inherit;
+}
+
+/* Ljust läge: lite skarpare ikoner, som i mörkt läge */
+body.light {
+    --glyph-gradient: linear-gradient(150deg, #e11d74 0%, #c026d3 55%, #7e22ce 100%);
+    --glyph-glow: rgba(190, 24, 93, 0.3);
+}
+
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon,
+body.light .course.done .course-dot {
+    border-color: rgba(219, 39, 119, 0.3);
+}
