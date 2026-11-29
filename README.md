@@ -205,6 +205,12 @@ Lärdomar:
 - Ljust läge kräver mer arbete med kontrast än mörkt läge
 - Väder-API:et gav bättre förståelse för asynkron JavaScript och felhantering
 
+### 🤖 Om bygget
+
+Första versionen byggde jag själv från grunden. Designuppdateringen till One UI-stil (glas, ljust och mörkt läge, ikoner) gjorde jag med Claude som AI-verktyg. Jag styrde designen och fattade besluten, och jag har granskat och testat allt.
+
+<img src="image/fore-efter.png" alt="Före: min första version. Efter: One UI-design" width="1100"/>
+
 ---
 
 ## ✍️ Utvecklat av
