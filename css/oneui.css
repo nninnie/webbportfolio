@@ -1870,3 +1870,59 @@ img.cv-mini.cv-mini-md {
     height: 26px;
     border-radius: 7px;
 }
+
+
+/* =========================================================
+   💻 IKONERNA PÅ SKRIVBORDET I LAPTOPEN
+   Riktiga miniatyrer i stället för emojis: CV:t, ett projekt och mitt porträtt
+   ========================================================= */
+img.desk-thumb {
+    width: 34px;
+    height: 34px;
+    border-radius: 9px;
+    object-fit: cover;
+    object-position: left top;
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--glow) 35%, rgba(255, 255, 255, 0.25)),
+        0 4px 10px -4px rgba(0, 0, 0, 0.6);
+}
+
+img.desk-thumb-round {
+    border-radius: 50%;
+    object-position: center;
+}
+
+/* =========================================================
+   🗂 PORTFOLIO: två större kort i bredd på dator
+   ========================================================= */
+@media (min-width: 901px) {
+    .rail .win {
+        flex: 0 0 calc((100% - 22px) / 2);
+    }
+}
+
+/* =========================================================
+   ✨ SNEDSTRECKET "/": mjukare och mer premium
+   En gradient i glödfärgen och en mjuk glöd i stället för en skarp kant
+   ========================================================= */
+.oneui-head h2 .accent,
+.contact-section .contact-title .accent {
+    background: linear-gradient(170deg,
+        color-mix(in srgb, var(--glow) 55%, white) 0%,
+        var(--glow) 55%,
+        color-mix(in srgb, var(--glow) 70%, var(--purple)) 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+    filter:
+        drop-shadow(0 0 6px color-mix(in srgb, var(--glow) 70%, transparent))
+        drop-shadow(0 0 18px color-mix(in srgb, var(--glow) 35%, transparent));
+}
+
+body.light .oneui-head h2 .accent,
+body.light .contact-section .contact-title .accent {
+    filter:
+        drop-shadow(0 0 4px color-mix(in srgb, var(--glow) 40%, transparent))
+        drop-shadow(0 0 14px color-mix(in srgb, var(--glow) 25%, transparent));
+}
