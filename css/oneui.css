@@ -2519,3 +2519,50 @@ body.light .mobile-menu a[href*="portfolio"] {
         0 6px 16px -8px var(--tint-glow);
     color: #ffffff;
 }
+
+/* "Fokus just nu": samma tonade glasruta som de andra appikonerna, vit symbol */
+.notif-title::before,
+body.light .notif-title::before,
+body:not(.light) .notif-title::before {
+    border-radius: 8px;
+    color: #ffffff;
+    background: var(--tint-icon);
+    border: 1px solid var(--tint-border);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.35),
+        0 4px 12px -6px var(--tint-glow);
+    text-shadow: 0 0 4px var(--tint-glow);
+}
+
+/* ND, GitHub och LinkedIn: ingen ring bakom, samma mjuka glöd på alla tre */
+.pactions .pa-icon,
+.pactions .pa-icon.pa-icon-logo,
+.pa-icon img.pa-logo,
+body.light .pa-icon img.pa-logo {
+    background: none;
+    border: none;
+    box-shadow: none;
+}
+
+.pactions .pa-icon,
+.pactions .pa-icon.pa-icon-logo {
+    filter: drop-shadow(0 2px 8px var(--tint-glow));
+}
+
+.pa-icon img.pa-logo,
+body.light .pa-icon img.pa-logo,
+body.light .pactions .pa-icon.pa-icon-logo {
+    filter: none;
+}
+
+body.light .pactions .pa-icon,
+body.light .pactions .pa-icon.pa-icon-logo {
+    filter: drop-shadow(0 2px 8px rgba(236, 72, 153, 0.3));
+}
+
+/* Den gamla glasoskärpan ritade en rund ring bakom ikonerna i Om mig */
+.pactions .pa-icon,
+body.light .pactions .pa-icon {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
