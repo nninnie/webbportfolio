@@ -3114,3 +3114,80 @@ body.light .rail-dots span {
         background-color: rgba(255, 246, 251, 0.86);
     }
 }
+
+/* =========================================================
+   📱 MOBIL: REFERENSER SOM KORT, ETT PROJEKT I TAGET, INGEN PIL
+   ========================================================= */
+@media (max-width: 767px) {
+    /* Referenser: avatar uppe till vänster, citattecken uppe till höger,
+       citatet i mitten och namnet längst ner */
+    .thread {
+        display: grid;
+        gap: 16px;
+    }
+
+    .msg {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0;
+        position: relative;
+    }
+
+    .msg-avatar {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 2;
+        width: 40px;
+        height: 40px;
+    }
+
+    .bubble {
+        padding: 72px 20px 18px;
+        border-radius: 20px;
+    }
+
+    .bubble blockquote::before {
+        font-size: 72px;
+        top: -66px;
+        right: -4px;
+        opacity: 0.75;
+    }
+
+    .bubble blockquote p {
+        font-size: 0.92rem;
+        line-height: 1.7;
+    }
+
+    .msg-sign {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        font-size: 0.8rem;
+    }
+
+    body.light .msg-sign {
+        border-top-color: rgba(219, 39, 119, 0.15);
+    }
+
+    .msg-sign .sig {
+        font-size: 1.3rem;
+    }
+
+    /* Portfolio: ett helt kort i taget, utan en halv logga från nästa */
+    .rail {
+        gap: 16px;
+        padding-left: 0;
+        padding-right: 0;
+    }
+
+    .rail .win {
+        flex: 0 0 100%;
+        scroll-snap-align: center;
+    }
+
+    /* Pilen nedåt behövs inte på mobil, man scrollar med tummen */
+    .next-section {
+        display: none;
+    }
+}
