@@ -3211,3 +3211,107 @@ body.light .rail-dots span {
         justify-content: space-around;
     }
 }
+
+/* =========================================================
+   🖥️ DATOR: REFERENSER SOM KORT OCH LUFTIGARE KUNSKAPER
+   ========================================================= */
+@media (min-width: 1024px) {
+    /* Referenser: fyra kort i två kolumner, avatar och citattecken överst,
+       namnet längst ner – samma stil som på mobil */
+    #reference .thread {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        align-items: stretch;
+    }
+
+    #reference .msg {
+        display: flex;
+        align-items: stretch;
+        position: relative;
+        height: auto;
+        min-height: 0;
+    }
+
+    #reference .msg-avatar {
+        position: absolute;
+        top: 18px;
+        left: 18px;
+        z-index: 2;
+        width: 42px;
+        height: 42px;
+    }
+
+    #reference .bubble {
+        flex: 1;
+        width: 100%;
+        height: auto;
+        max-height: none;
+        display: flex;
+        flex-direction: column;
+        padding: 76px 22px 18px;
+        border-radius: 22px;
+    }
+
+    #reference .bubble blockquote {
+        flex: 1;
+    }
+
+    #reference .bubble blockquote::before {
+        font-size: 72px;
+        top: -70px;
+        right: -4px;
+        opacity: 0.75;
+    }
+
+    #reference .msg-sign {
+        margin-top: 14px;
+        padding-top: 12px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    body.light #reference .msg-sign {
+        border-top-color: rgba(219, 39, 119, 0.15);
+    }
+
+    #reference .msg-sign .sig {
+        font-size: 1.3rem;
+    }
+
+    /* Kunskaper: Backend och Frontend bredvid varandra, Verktyg under */
+    .folders {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+    }
+
+    .folders > .folder:last-child {
+        grid-column: 1 / -1;
+    }
+}
+
+/* Kunskaper: chippen som glaspiller i stället för text med punkter */
+.folder .stack-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.folder .stack-chips li {
+    padding: 5px 12px;
+    border-radius: 99px;
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.78rem;
+}
+
+.folder .stack-chips li::before,
+.folder .stack-chips li::after {
+    content: none;
+    display: none;
+}
+
+body.light .folder .stack-chips li {
+    background: rgba(255, 255, 255, 0.7);
+    border-color: rgba(219, 39, 119, 0.18);
+}
