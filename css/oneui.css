@@ -448,13 +448,14 @@ body.light .glass {
     font-size: 0.85rem;
 }
 
-/* ---------- JUST NU: kurserna och GitHub sida vid sida ---------- */
-/* auto-fit: om GitHub-kortet är dolt tar kurskortet hela bredden. På mobil en kolumn */
+/* ---------- AKTUELLT: kurserna och GitHub sida vid sida ---------- */
+/* auto-fit: om GitHub-kortet är dolt tar kurskortet hela bredden. På mobil en kolumn.
+   stretch: båda korten blir lika höga */
 .now-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
     gap: 18px;
-    align-items: start;
+    align-items: stretch;
 }
 
 .now-grid .edu-card {
@@ -464,10 +465,12 @@ body.light .glass {
 /* ---------- GitHub-aktivitet (fylls i av js/github.js) ---------- */
 /* Rutorna är blå i fyra styrkor (GitHubs nivå 1–4), så de syns i både mörkt och ljust läge */
 
+/* Rubrik, kalender, siffror (tar resten av höjden) och länkraden längst ner */
 .gh-card {
     padding: 20px 22px 18px;
     display: grid;
-    gap: 12px;
+    grid-template-rows: auto auto 1fr auto;
+    gap: 16px;
 }
 
 .gh-card[hidden] {
@@ -492,15 +495,94 @@ body.light .glass {
     font-size: 0.85rem;
 }
 
-/* 7 rader (sön–lör), en kolumn per vecka. Scrollar i sidled på smala skärmar */
+/* Kalendern: månadsraden och rutnätet har samma kolumner (--weeks sätts av github.js)
+   och scrollar tillsammans i sidled på smala skärmar */
+.gh-cal {
+    --weeks: 53;
+    display: grid;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 14px 14px 12px;
+    border-radius: 18px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+}
+
+.gh-months,
 .gh-grid {
     display: grid;
-    grid-template-rows: repeat(7, 1fr);
+    grid-template-columns: repeat(var(--weeks), minmax(5px, 1fr));
+    column-gap: 2px;
+}
+
+/* Mobil: större rutor så att månadsnamnen får plats. Rutnätet scrollar i sidled */
+@media (max-width: 600px) {
+    .gh-months,
+    .gh-grid {
+        grid-template-columns: repeat(var(--weeks), 8px);
+    }
+}
+
+.gh-months {
+    font-size: 0.7rem;
+    color: var(--oneui-muted);
+    line-height: 1;
+}
+
+.gh-months span {
+    grid-row: 1;
+    white-space: nowrap;
+}
+
+/* 7 rader (sön–lör), en kolumn per vecka */
+.gh-grid {
+    grid-template-rows: repeat(7, auto);
     grid-auto-flow: column;
-    grid-auto-columns: minmax(6px, 1fr);
+    row-gap: 2px;
+}
+
+/* Fyra siffror i en 2×2-ruta, i samma glasstil som kurslistan */
+.gh-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 0;
+}
+
+.gh-stat {
+    display: grid;
+    align-content: center;
     gap: 2px;
-    overflow-x: auto;
-    padding-bottom: 2px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+}
+
+.gh-stat dt {
+    font-size: 0.75rem;
+    color: var(--oneui-muted);
+}
+
+.gh-stat dd {
+    margin: 0;
+    font-size: 0.8rem;
+    color: var(--oneui-muted);
+}
+
+.gh-stat b {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--oneui-text);
+    letter-spacing: -0.02em;
+}
+
+/* Den första siffran lyser lite, som den pågående kursen */
+.gh-stat:first-child b {
+    background: linear-gradient(90deg, var(--blue), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
 }
 
 .gh-day {

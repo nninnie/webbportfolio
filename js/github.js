@@ -13,11 +13,23 @@ const GITHUB_URL = "https://github-contributions-api.jogruber.de/v4/nninnie?y=la
 // Samma gräns som vädret: efter 5 sekunder ger vi upp
 const TIMEOUT_MS = 5000;
 
+const LOCALE = isEnglishPage ? "en-US" : "sv-SE";
+
+// Texterna som JavaScript skriver, på båda språken
+const TEXT = isEnglishPage
+    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 days", active: "Active days", streak: "Longest streak", best: "Best day", days: "days" }
+    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 dagarna", active: "Aktiva dagar", streak: "Längsta svit", best: "Bästa dagen", days: "dagar" };
+
+const formatNumber = (n) => n.toLocaleString(LOCALE);
+
 export async function initGithub() {
     const card = document.getElementById("ghCard");
+    const cal = document.getElementById("ghCal");
+    const months = document.getElementById("ghMonths");
     const grid = document.getElementById("ghGrid");
     const total = document.getElementById("ghTotal");
-    if (!card || !grid || !total) return;
+    const stats = document.getElementById("ghStats");
+    if (!card || !cal || !months || !grid || !total || !stats) return;
 
     try {
         const response = await fetch(GITHUB_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) });
@@ -26,41 +38,80 @@ export async function initGithub() {
         // data.contributions = en lista med { date, count, level } för varje dag
         const data = await response.json();
         const days = data.contributions;
-        const sum = data.total.lastYear;
 
-        const number = sum.toLocaleString(isEnglishPage ? "en-US" : "sv-SE");
-        const label = isEnglishPage
-            ? `${number} contributions in the last year`
-            : `${number} bidrag senaste året`;
-
+        const label = `${formatNumber(data.total.lastYear)} ${TEXT.total}`;
         total.textContent = label;
         grid.setAttribute("aria-label", `GitHub: ${label}`);
 
-        // Rutnätet har en kolumn per vecka och börjar på söndag, som på GitHub.
-        // Tomma rutor först, så att första dagen hamnar på rätt veckodag.
-        // getUTCDay, eftersom "2025-11-30" läses som midnatt UTC
-        const firstWeekday = new Date(days[0].date).getUTCDay();
-        const cells = [];
+        drawCalendar(days, cal, months, grid);
+        stats.innerHTML = statsHtml(days);
 
-        for (let i = 0; i < firstWeekday; i++) {
-            cells.push('<span class="gh-day gh-empty"></span>');
-        }
-
-        days.forEach((day) => {
-            const text = isEnglishPage
-                ? `${day.count} contributions ${day.date}`
-                : `${day.count} bidrag ${day.date}`;
-            cells.push(`<span class="gh-day" data-level="${day.level}" title="${text}"></span>`);
-        });
-
-        grid.innerHTML = cells.join("");
         card.hidden = false;
 
         // På smala skärmar scrollar rutnätet – visa de senaste veckorna först
-        grid.scrollLeft = grid.scrollWidth;
+        cal.scrollLeft = cal.scrollWidth;
 
     } catch (err) {
         console.error("GitHub error:", err);
         // Kortet förblir dolt, så att sidan inte ser trasig ut
     }
+}
+
+// Rutnätet har en kolumn per vecka och börjar på söndag, som på GitHub.
+// Ovanför står månadens namn vid veckan där månaden börjar.
+function drawCalendar(days, cal, months, grid) {
+    // getUTCDay, eftersom "2025-11-30" läses som midnatt UTC
+    const offset = new Date(days[0].date).getUTCDay();
+    const weeks = Math.ceil((offset + days.length) / 7);
+    cal.style.setProperty("--weeks", weeks);
+
+    // Tomma rutor först, så att första dagen hamnar på rätt veckodag
+    const cells = Array(offset).fill('<span class="gh-day gh-empty"></span>');
+    const labels = [];
+    let lastLabel = -3;
+
+    days.forEach((day, i) => {
+        const date = new Date(day.date);
+        const column = Math.floor((offset + i) / 7) + 1;
+
+        // Månadens namn där den börjar. Hoppas över om förra namnet står för nära
+        // eller om det är för nära slutet, så att namnen inte krockar
+        if (date.getUTCDate() === 1 && column - lastLabel >= 3 && column < weeks - 1) {
+            lastLabel = column;
+            const name = date.toLocaleString(LOCALE, { month: "short", timeZone: "UTC" }).replace(".", "");
+            labels.push(`<span style="grid-column: ${column} / span 3">${name}</span>`);
+        }
+
+        cells.push(`<span class="gh-day" data-level="${day.level}" title="${day.count} ${TEXT.day} ${day.date}"></span>`);
+    });
+
+    months.innerHTML = labels.join("");
+    grid.innerHTML = cells.join("");
+}
+
+// Fyra siffror: senaste 30 dagarna, aktiva dagar, längsta svit och bästa dagen
+function statsHtml(days) {
+    const last30 = days.slice(-30).reduce((sum, day) => sum + day.count, 0);
+    const active = days.filter((day) => day.count > 0).length;
+
+    let streak = 0;
+    let longest = 0;
+    days.forEach((day) => {
+        streak = day.count > 0 ? streak + 1 : 0;
+        longest = Math.max(longest, streak);
+    });
+
+    const best = days.reduce((max, day) => (day.count > max.count ? day : max), days[0]);
+    const bestDate = new Date(best.date).toLocaleString(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" });
+
+    const tiles = [
+        [TEXT.last30, formatNumber(last30), TEXT.day],
+        [TEXT.active, formatNumber(active), `/ ${days.length}`],
+        [TEXT.streak, formatNumber(longest), TEXT.days],
+        [TEXT.best, formatNumber(best.count), bestDate]
+    ];
+
+    return tiles
+        .map(([name, value, unit]) => `<div class="gh-stat"><dt>${name}</dt><dd><b>${value}</b> <span>${unit}</span></dd></div>`)
+        .join("");
 }

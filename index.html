@@ -61,7 +61,7 @@
         <ul class="nav-links" id="navLinks">
             <li><a href="#about" data-i18n="navLinks.1">Om mig</a></li>
             <li><a href="#skills" data-i18n="navLinks.2">Kunskaper</a></li>
-            <li><a href="#now" data-i18n="navLinks.6">Just nu</a></li>
+            <li><a href="#now" data-i18n="navLinks.6">Aktuellt</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#reference" data-i18n="navLinks.3">Referenser</a></li>
             <li><a href="#contact" data-i18n="navLinks.4">Kontakt</a></li>
@@ -102,7 +102,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <a href="#about" data-i18n="mobileMenu.1">Om mig</a>
         <a href="#skills" data-i18n="mobileMenu.2">Kunskaper</a>
-        <a href="#now" data-i18n="mobileMenu.6">Just nu</a>
+        <a href="#now" data-i18n="mobileMenu.6">Aktuellt</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#reference" data-i18n="mobileMenu.3">Referenser</a>
         <a href="#contact" data-i18n="mobileMenu.4">Kontakt</a>
@@ -262,10 +262,10 @@
 
 
 
-<!-- JUST NU: det som ändras av sig självt – kurserna efter datum och GitHub-aktiviteten -->
+<!-- AKTUELLT: det som ändras av sig självt – kurserna efter datum och GitHub-aktiviteten -->
 <section id="now" class="oneui-section">
     <div class="oneui-head">
-        <h2 data-i18n="now.1"><span class="accent">/</span> Just nu</h2>
+        <h2 data-i18n="now.1"><span class="accent">/</span> Aktuellt</h2>
     </div>
 
     <div class="now-grid">
@@ -281,7 +281,13 @@
                 <strong data-i18n="about.7">GitHub-aktivitet</strong>
                 <span id="ghTotal"></span>
             </div>
-            <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub"></div>
+            <!-- Månaderna och rutnätet scrollar tillsammans på smala skärmar -->
+            <div class="gh-cal" id="ghCal">
+                <div class="gh-months" id="ghMonths" aria-hidden="true"></div>
+                <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub"></div>
+            </div>
+            <!-- Fyra siffror som räknas ut från samma data -->
+            <dl class="gh-stats" id="ghStats"></dl>
             <div class="gh-foot">
                 <a href="https://github.com/nninnie" target="_blank" rel="noopener noreferrer" data-i18n="about.8">Se på GitHub →</a>
                 <span class="gh-legend" aria-hidden="true"><span data-i18n="about.9">Mindre</span><span class="gh-day" data-level="0"></span><span class="gh-day" data-level="1"></span><span class="gh-day" data-level="2"></span><span class="gh-day" data-level="3"></span><span class="gh-day" data-level="4"></span><span data-i18n="about.10">Mer</span></span>
