@@ -16,6 +16,7 @@ import { initProjects } from "./projects.js";
 import { initCourses } from "./courses.js";
 import { initReveal } from "./reveal.js";
 import { initScroll } from "./scroll.js";
+import { initGithub } from "./github.js";
 
 initLanguage();    // först, så att texterna är rätt innan resten startar
 initTheme();
@@ -28,3 +29,4 @@ initProjects();
 initCourses();
 initReveal();
 initScroll();
+initGithub();       // async – rutan visas när GitHub-datan har kommit

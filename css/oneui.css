@@ -448,6 +448,222 @@ body.light .glass {
     font-size: 0.85rem;
 }
 
+/* ---------- AKTUELLT: kurserna och GitHub sida vid sida ---------- */
+/* auto-fit: om GitHub-kortet är dolt tar kurskortet hela bredden. På mobil en kolumn.
+   stretch: båda korten blir lika höga */
+.now-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+    gap: 18px;
+    align-items: stretch;
+}
+
+.now-grid .edu-card {
+    margin-top: 0;
+}
+
+/* Högerkolumnen: projektkortet och GitHub-kortet under varandra.
+   GitHub-kortet tar resten av höjden, så att kolumnerna slutar i jämnhöjd */
+.now-side {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 18px;
+}
+
+/* "Pågående" / "Kommande" som en liten etikett före namnet */
+.proj-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--oneui-muted);
+}
+
+/* ---------- GitHub-aktivitet (fylls i av js/github.js) ---------- */
+/* Rutorna har fyra styrkor (GitHubs nivå 1–4) av --gh:
+   blå i mörkt läge och rosa i ljust läge, som resten av sajten */
+.gh-card {
+    --gh: var(--blue);
+}
+
+body.light .gh-card {
+    --gh: #db2777;
+}
+
+/* Rubrik, kalender, siffror och länkraden längst ner (den hamnar i botten) */
+.gh-card {
+    padding: 20px 22px 18px;
+    display: grid;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 14px;
+}
+
+.gh-foot {
+    align-self: end;
+}
+
+.gh-card[hidden] {
+    display: none;
+}
+
+.gh-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 4px 12px;
+}
+
+.gh-head strong {
+    font-size: 1.05rem; /* samma som rubriken i kurskortet */
+}
+
+.gh-head span,
+.gh-foot {
+    color: var(--oneui-muted);
+    font-size: 0.85rem;
+}
+
+/* Kalendern: månadsraden och rutnätet har samma kolumner (--weeks sätts av github.js)
+   och scrollar tillsammans i sidled på smala skärmar */
+.gh-cal {
+    --weeks: 53;
+    display: grid;
+    gap: 6px;
+    overflow-x: auto;
+    padding: 14px 14px 12px;
+    border-radius: 18px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+}
+
+.gh-months,
+.gh-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--weeks), minmax(5px, 1fr));
+    column-gap: 2px;
+}
+
+/* Mobil: större rutor så att månadsnamnen får plats. Rutnätet scrollar i sidled */
+@media (max-width: 600px) {
+    .gh-months,
+    .gh-grid {
+        grid-template-columns: repeat(var(--weeks), 8px);
+    }
+}
+
+.gh-months {
+    font-size: 0.7rem;
+    color: var(--oneui-muted);
+    line-height: 1;
+}
+
+.gh-months span {
+    grid-row: 1;
+    white-space: nowrap;
+}
+
+/* 7 rader (sön–lör), en kolumn per vecka */
+.gh-grid {
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    row-gap: 2px;
+}
+
+/* Fyra små siffror på en rad (två och två på mobil), utan egna kort */
+.gh-stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 0;
+}
+
+@media (max-width: 600px) {
+    .gh-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+.gh-stat {
+    display: flex;
+    flex-direction: column-reverse; /* siffran överst, texten under */
+    gap: 2px;
+    padding-left: 10px;
+    border-left: 2px solid var(--oneui-line);
+}
+
+.gh-stat dt {
+    font-size: 0.7rem;
+    color: var(--oneui-muted);
+    line-height: 1.3;
+}
+
+.gh-stat dd {
+    margin: 0;
+    font-size: 0.7rem;
+    color: var(--oneui-muted);
+    white-space: nowrap;
+}
+
+.gh-stat b {
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: var(--oneui-text);
+    letter-spacing: -0.02em;
+}
+
+/* Den första siffran lyser lite, som den pågående kursen */
+.gh-stat:first-child b {
+    background: linear-gradient(90deg, var(--gh), var(--purple));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.gh-day {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--oneui-muted) 14%, transparent);
+}
+
+.gh-empty { background: transparent; }
+.gh-day[data-level="1"] { background: color-mix(in srgb, var(--gh) 35%, transparent); }
+.gh-day[data-level="2"] { background: color-mix(in srgb, var(--gh) 60%, transparent); }
+.gh-day[data-level="3"] { background: color-mix(in srgb, var(--gh) 82%, transparent); }
+.gh-day[data-level="4"] { background: var(--gh); box-shadow: 0 0 6px color-mix(in srgb, var(--gh) 60%, transparent); }
+
+.gh-foot {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+}
+
+.gh-foot a {
+    color: var(--gh);
+    text-decoration: none;
+}
+
+.gh-foot a:hover,
+.gh-foot a:focus-visible {
+    text-decoration: underline;
+}
+
+.gh-legend {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+}
+
+.gh-legend .gh-day {
+    width: 10px;
+}
+
+.gh-legend span:first-child { margin-right: 3px; }
+.gh-legend span:last-child { margin-left: 3px; }
+
 
 /* ---------- KUNSKAPER = tre mappar på hemskärmen ---------- */
 
