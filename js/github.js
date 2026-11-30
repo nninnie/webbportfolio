@@ -17,8 +17,8 @@ const LOCALE = isEnglishPage ? "en-US" : "sv-SE";
 
 // Texterna som JavaScript skriver, på båda språken
 const TEXT = isEnglishPage
-    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 days", active: "Active days", streak: "Longest streak", best: "Best day", days: "days" }
-    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 dagarna", active: "Aktiva dagar", streak: "Längsta svit", best: "Bästa dagen", days: "dagar" };
+    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 d", active: "Active days", streak: "Longest streak", best: "Best day", days: "days" }
+    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 d", active: "Aktiva dagar", streak: "Längsta svit", best: "Bästa dagen", days: "dagar" };
 
 const formatNumber = (n) => n.toLocaleString(LOCALE);
 
@@ -78,7 +78,7 @@ function drawCalendar(days, cal, months, grid) {
         // eller om det är för nära slutet, så att namnen inte krockar
         if (date.getUTCDate() === 1 && column - lastLabel >= 3 && column < weeks - 1) {
             lastLabel = column;
-            const name = date.toLocaleString(LOCALE, { month: "short", timeZone: "UTC" }).replace(".", "");
+            const name = date.toLocaleString(LOCALE, { month: "short", timeZone: "UTC" }).replace(".", "").slice(0, 3); // tre bokstäver får alltid plats
             labels.push(`<span style="grid-column: ${column} / span 3">${name}</span>`);
         }
 

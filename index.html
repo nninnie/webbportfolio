@@ -275,6 +275,17 @@
             <ul class="edu-courses" id="courseList"></ul>
         </div>
 
+        <!-- Högerkolumnen: projekten överst, GitHub-aktiviteten under -->
+        <div class="now-side">
+        <!-- Projekt: pågående och kommande. Ändras för hand när något är klart (se dagsrapporten) -->
+        <div class="glass edu-card proj-card">
+            <div class="edu-head"><strong data-i18n="now.2">Projekt</strong><span data-i18n="now.3">Det jag bygger</span></div>
+            <ul class="edu-courses">
+                <li class="course now"><span class="course-dot" aria-hidden="true"></span><span class="course-name"><span class="proj-label" data-i18n="now.4">Pågående</span> <span data-i18n="now.5">TDD-examination</span></span><span class="course-date" data-i18n="now.6">nov – dec 2026</span></li>
+                <li class="course next"><span class="course-dot" aria-hidden="true"></span><span class="course-name"><span class="proj-label" data-i18n="now.7">Kommande</span> <span data-i18n="now.8">Eget projekt</span></span><span class="course-date" data-i18n="now.9">Planeringsfas</span></li>
+            </ul>
+        </div>
+
         <!-- GitHub-aktivitet: fylls i av js/github.js, dolt tills datan har kommit -->
         <div class="glass gh-card" id="ghCard" hidden>
             <div class="gh-head">
@@ -292,6 +303,7 @@
                 <a href="https://github.com/nninnie" target="_blank" rel="noopener noreferrer" data-i18n="about.8">Se på GitHub →</a>
                 <span class="gh-legend" aria-hidden="true"><span data-i18n="about.9">Mindre</span><span class="gh-day" data-level="0"></span><span class="gh-day" data-level="1"></span><span class="gh-day" data-level="2"></span><span class="gh-day" data-level="3"></span><span class="gh-day" data-level="4"></span><span data-i18n="about.10">Mer</span></span>
             </div>
+        </div>
         </div>
     </div>
 </section>

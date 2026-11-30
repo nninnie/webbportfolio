@@ -462,15 +462,37 @@ body.light .glass {
     margin-top: 0;
 }
 
+/* Högerkolumnen: projektkortet och GitHub-kortet under varandra.
+   GitHub-kortet tar resten av höjden, så att kolumnerna slutar i jämnhöjd */
+.now-side {
+    display: grid;
+    grid-template-rows: auto 1fr;
+    gap: 18px;
+}
+
+/* "Pågående" / "Kommande" som en liten etikett före namnet */
+.proj-label {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--oneui-muted);
+}
+
 /* ---------- GitHub-aktivitet (fylls i av js/github.js) ---------- */
 /* Rutorna är blå i fyra styrkor (GitHubs nivå 1–4), så de syns i både mörkt och ljust läge */
 
-/* Rubrik, kalender, siffror (tar resten av höjden) och länkraden längst ner */
+/* Rubrik, kalender, siffror och länkraden längst ner (den hamnar i botten) */
 .gh-card {
     padding: 20px 22px 18px;
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
-    gap: 16px;
+    grid-template-rows: auto auto auto 1fr;
+    gap: 14px;
+}
+
+.gh-foot {
+    align-self: end;
 }
 
 .gh-card[hidden] {
@@ -541,37 +563,43 @@ body.light .glass {
     row-gap: 2px;
 }
 
-/* Fyra siffror i en 2×2-ruta, i samma glasstil som kurslistan */
+/* Fyra små siffror på en rad (två och två på mobil), utan egna kort */
 .gh-stats {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(4, 1fr);
     gap: 10px;
     margin: 0;
 }
 
+@media (max-width: 600px) {
+    .gh-stats {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
 .gh-stat {
-    display: grid;
-    align-content: center;
+    display: flex;
+    flex-direction: column-reverse; /* siffran överst, texten under */
     gap: 2px;
-    padding: 14px 16px;
-    border-radius: 16px;
-    background: var(--chip-bg);
-    border: 1px solid var(--chip-border);
+    padding-left: 10px;
+    border-left: 2px solid var(--oneui-line);
 }
 
 .gh-stat dt {
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     color: var(--oneui-muted);
+    line-height: 1.3;
 }
 
 .gh-stat dd {
     margin: 0;
-    font-size: 0.8rem;
+    font-size: 0.7rem;
     color: var(--oneui-muted);
+    white-space: nowrap;
 }
 
 .gh-stat b {
-    font-size: 1.5rem;
+    font-size: 1.15rem;
     font-weight: 700;
     color: var(--oneui-text);
     letter-spacing: -0.02em;
