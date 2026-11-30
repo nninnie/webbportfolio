@@ -5,7 +5,7 @@
    och centrerar sektionen på skärmen.
 ----------------------------------------- */
 
-const SECTION_IDS = ["about", "skills", "portfolio", "reference", "contact"];
+const SECTION_IDS = ["about", "skills", "now", "portfolio", "reference", "contact"];
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 

@@ -61,6 +61,7 @@
         <ul class="nav-links" id="navLinks">
             <li><a href="#about" data-i18n="navLinks.1">Om mig</a></li>
             <li><a href="#skills" data-i18n="navLinks.2">Kunskaper</a></li>
+            <li><a href="#now" data-i18n="navLinks.6">Just nu</a></li>
             <li><a href="#portfolio">Portfolio</a></li>
             <li><a href="#reference" data-i18n="navLinks.3">Referenser</a></li>
             <li><a href="#contact" data-i18n="navLinks.4">Kontakt</a></li>
@@ -101,6 +102,7 @@
     <div class="mobile-menu" id="mobileMenu">
         <a href="#about" data-i18n="mobileMenu.1">Om mig</a>
         <a href="#skills" data-i18n="mobileMenu.2">Kunskaper</a>
+        <a href="#now" data-i18n="mobileMenu.6">Just nu</a>
         <a href="#portfolio">Portfolio</a>
         <a href="#reference" data-i18n="mobileMenu.3">Referenser</a>
         <a href="#contact" data-i18n="mobileMenu.4">Kontakt</a>
@@ -182,19 +184,6 @@
                 <div class="prow"><span class="prow-icon" aria-hidden="true"><span class="glyph glyph-graduation-cap"></span></span><div><strong data-i18n="about.5">Systemutvecklare .NET</strong><span>YH Akademin · 2026–2027</span></div></div>
                 <div class="prow"><span class="prow-icon" aria-hidden="true"><span class="glyph glyph-map-pin"></span></span><div><strong>Stockholm</strong><span data-i18n="about.6">Plats</span></div></div>
             </div>
-
-            <!-- GitHub-aktivitet: fylls i av js/github.js, dolt tills datan har kommit -->
-            <div class="glass gh-card" id="ghCard" hidden>
-                <div class="gh-head">
-                    <strong data-i18n="about.7">GitHub-aktivitet</strong>
-                    <span id="ghTotal"></span>
-                </div>
-                <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub"></div>
-                <div class="gh-foot">
-                    <a href="https://github.com/nninnie" target="_blank" rel="noopener noreferrer" data-i18n="about.8">Se på GitHub →</a>
-                    <span class="gh-legend" aria-hidden="true"><span data-i18n="about.9">Mindre</span><span class="gh-day" data-level="0"></span><span class="gh-day" data-level="1"></span><span class="gh-day" data-level="2"></span><span class="gh-day" data-level="3"></span><span class="gh-day" data-level="4"></span><span data-i18n="about.10">Mer</span></span>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -269,11 +258,35 @@
         </div>
 
     </div>
+</section>
 
-    <!-- Kurserna i eget kort. Fylls i av js/courses.js, status räknas ut från dagens datum -->
-    <div class="glass edu-card">
-        <div class="edu-head"><strong data-i18n="skills.8">Kurser</strong><span data-i18n="skills.9">Systemutvecklare .NET · YH Akademin</span></div>
-        <ul class="edu-courses" id="courseList"></ul>
+
+
+<!-- JUST NU: det som ändras av sig självt – kurserna efter datum och GitHub-aktiviteten -->
+<section id="now" class="oneui-section">
+    <div class="oneui-head">
+        <h2 data-i18n="now.1"><span class="accent">/</span> Just nu</h2>
+    </div>
+
+    <div class="now-grid">
+        <!-- Kurserna. Fylls i av js/courses.js, status räknas ut från dagens datum -->
+        <div class="glass edu-card">
+            <div class="edu-head"><strong data-i18n="skills.8">Kurser</strong><span data-i18n="skills.9">Systemutvecklare .NET · YH Akademin</span></div>
+            <ul class="edu-courses" id="courseList"></ul>
+        </div>
+
+        <!-- GitHub-aktivitet: fylls i av js/github.js, dolt tills datan har kommit -->
+        <div class="glass gh-card" id="ghCard" hidden>
+            <div class="gh-head">
+                <strong data-i18n="about.7">GitHub-aktivitet</strong>
+                <span id="ghTotal"></span>
+            </div>
+            <div class="gh-grid" id="ghGrid" role="img" aria-label="GitHub"></div>
+            <div class="gh-foot">
+                <a href="https://github.com/nninnie" target="_blank" rel="noopener noreferrer" data-i18n="about.8">Se på GitHub →</a>
+                <span class="gh-legend" aria-hidden="true"><span data-i18n="about.9">Mindre</span><span class="gh-day" data-level="0"></span><span class="gh-day" data-level="1"></span><span class="gh-day" data-level="2"></span><span class="gh-day" data-level="3"></span><span class="gh-day" data-level="4"></span><span data-i18n="about.10">Mer</span></span>
+            </div>
+        </div>
     </div>
 </section>
 
