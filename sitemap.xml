@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Sitemap: talar om för Google vilka sidor som finns på nninnie.se.
+     Svenska och engelska är samma sida, därför pekar de på varandra med hreflang. -->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://www.nninnie.se/</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.nninnie.se/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nninnie.se/?lang=en"/>
+  </url>
+  <url>
+    <loc>https://www.nninnie.se/?lang=en</loc>
+    <lastmod>2026-11-30</lastmod>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://www.nninnie.se/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.nninnie.se/?lang=en"/>
+  </url>
+</urlset>

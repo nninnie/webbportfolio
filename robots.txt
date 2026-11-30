@@ -1,0 +1,6 @@
+# robots.txt – sökmotorer får läsa hela sajten
+# och här står var sitemapen finns
+User-agent: *
+Allow: /
+
+Sitemap: https://www.nninnie.se/sitemap.xml
