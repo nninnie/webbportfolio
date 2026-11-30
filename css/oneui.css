@@ -481,7 +481,15 @@ body.light .glass {
 }
 
 /* ---------- GitHub-aktivitet (fylls i av js/github.js) ---------- */
-/* Rutorna är blå i fyra styrkor (GitHubs nivå 1–4), så de syns i både mörkt och ljust läge */
+/* Rutorna har fyra styrkor (GitHubs nivå 1–4) av --gh:
+   blå i mörkt läge och rosa i ljust läge, som resten av sajten */
+.gh-card {
+    --gh: var(--blue);
+}
+
+body.light .gh-card {
+    --gh: #db2777;
+}
 
 /* Rubrik, kalender, siffror och länkraden längst ner (den hamnar i botten) */
 .gh-card {
@@ -607,7 +615,7 @@ body.light .glass {
 
 /* Den första siffran lyser lite, som den pågående kursen */
 .gh-stat:first-child b {
-    background: linear-gradient(90deg, var(--blue), var(--purple));
+    background: linear-gradient(90deg, var(--gh), var(--purple));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -620,10 +628,10 @@ body.light .glass {
 }
 
 .gh-empty { background: transparent; }
-.gh-day[data-level="1"] { background: color-mix(in srgb, var(--blue) 35%, transparent); }
-.gh-day[data-level="2"] { background: color-mix(in srgb, var(--blue) 60%, transparent); }
-.gh-day[data-level="3"] { background: color-mix(in srgb, var(--blue) 82%, transparent); }
-.gh-day[data-level="4"] { background: var(--blue); box-shadow: 0 0 6px color-mix(in srgb, var(--blue) 60%, transparent); }
+.gh-day[data-level="1"] { background: color-mix(in srgb, var(--gh) 35%, transparent); }
+.gh-day[data-level="2"] { background: color-mix(in srgb, var(--gh) 60%, transparent); }
+.gh-day[data-level="3"] { background: color-mix(in srgb, var(--gh) 82%, transparent); }
+.gh-day[data-level="4"] { background: var(--gh); box-shadow: 0 0 6px color-mix(in srgb, var(--gh) 60%, transparent); }
 
 .gh-foot {
     display: flex;
@@ -634,7 +642,7 @@ body.light .glass {
 }
 
 .gh-foot a {
-    color: var(--blue);
+    color: var(--gh);
     text-decoration: none;
 }
 
