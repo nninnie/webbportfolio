@@ -504,10 +504,12 @@ body.light .gh-card {
     margin-top: auto;
 }
 
+/* Förklaringen ska bara synas för den som letar: liten, kursiv och svagt lila */
 .gh-note {
-    margin: -4px 0 0;
-    font-size: 0.72rem;
-    color: var(--oneui-muted);
+    margin: -6px 0 0;
+    font-size: 0.66rem;
+    font-style: italic;
+    color: color-mix(in srgb, var(--purple) 70%, transparent);
 }
 
 /* "Senast aktiv i" + tre repon som små chips */
