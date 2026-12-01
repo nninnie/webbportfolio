@@ -10,6 +10,12 @@ import { isEnglishPage } from "./utils.js";
 
 const GITHUB_URL = "https://github-contributions-api.jogruber.de/v4/nninnie?y=last";
 
+// GitHubs eget API: mina repon, det senast uppdaterade först
+const REPOS_URL = "https://api.github.com/users/nninnie/repos?sort=pushed&per_page=10";
+
+const DAYS_IN_YEAR = 365;
+const REPOS_TO_SHOW = 3;
+
 // Samma gräns som vädret: efter 5 sekunder ger vi upp
 const TIMEOUT_MS = 5000;
 
@@ -23,6 +29,9 @@ const TEXT = isEnglishPage
 const formatNumber = (n) => n.toLocaleString(LOCALE);
 
 export async function initGithub() {
+    // Repona hämtas samtidigt, men för sig: om det ena API:t inte svarar fungerar det andra ändå
+    showRecentRepos();
+
     const card = document.getElementById("ghCard");
     const cal = document.getElementById("ghCal");
     const months = document.getElementById("ghMonths");
@@ -35,11 +44,13 @@ export async function initGithub() {
         const response = await fetch(GITHUB_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
-        // data.contributions = en lista med { date, count, level } för varje dag
+        // data.contributions = en lista med { date, count, level } för varje dag.
+        // API:t skickar ibland ett par dagar extra, så vi tar exakt de senaste 365
         const data = await response.json();
-        const days = data.contributions;
+        const days = data.contributions.slice(-DAYS_IN_YEAR);
+        const sum = days.reduce((total, day) => total + day.count, 0);
 
-        const label = `${formatNumber(data.total.lastYear)} ${TEXT.total}`;
+        const label = `${formatNumber(sum)} ${TEXT.total}`;
         total.textContent = label;
         grid.setAttribute("aria-label", `GitHub: ${label}`);
 
@@ -54,6 +65,36 @@ export async function initGithub() {
     } catch (err) {
         console.error("GitHub error:", err);
         // Kortet förblir dolt, så att sidan inte ser trasig ut
+    }
+}
+
+// "Senast aktiv i": de tre repon jag senast har pushat till, som länkar.
+// Forks och profil-repot (nninnie/nninnie) räknas inte
+async function showRecentRepos() {
+    const box = document.getElementById("ghRepos");
+    const list = document.getElementById("ghRepoList");
+    if (!box || !list) return;
+
+    try {
+        const response = await fetch(REPOS_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+        const repos = (await response.json())
+            .filter((repo) => !repo.fork && repo.name.toLowerCase() !== "nninnie")
+            .slice(0, REPOS_TO_SHOW);
+        if (!repos.length) return;
+
+        list.innerHTML = repos
+            .map((repo) => {
+                const date = new Date(repo.pushed_at).toLocaleString(LOCALE, { day: "numeric", month: "short" });
+                return `<a class="gh-repo" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}<span>${date}</span></a>`;
+            })
+            .join("");
+        box.hidden = false;
+
+    } catch (err) {
+        console.error("GitHub repos error:", err);
+        // Raden förblir dold
     }
 }
 

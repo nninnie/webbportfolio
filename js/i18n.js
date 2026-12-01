@@ -42,6 +42,8 @@ const EN = {
     "about.8": "View on GitHub →",
     "about.9": "Less",
     "about.10": "More",
+    "about.11": "Contributions = commits, pull requests and issues",
+    "about.12": "Recently active in",
     "now.1": "<span class=\"accent\">/</span> Currently",
     "now.2": "Projects",
     "now.3": "What I'm building",
