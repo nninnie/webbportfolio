@@ -11,7 +11,7 @@ import { isEnglishPage } from "./utils.js";
 const GITHUB_URL = "https://github-contributions-api.jogruber.de/v4/nninnie?y=last";
 
 // GitHubs eget API: mina repon, det senast uppdaterade först
-const REPOS_URL = "https://api.github.com/users/nninnie/repos?sort=pushed&per_page=10";
+const REPOS_URL = "https://api.github.com/users/nninnie/repos?sort=pushed&per_page=100";
 
 const DAYS_IN_YEAR = 365;
 const REPOS_TO_SHOW = 3;
@@ -23,8 +23,12 @@ const LOCALE = isEnglishPage ? "en-US" : "sv-SE";
 
 // Texterna som JavaScript skriver, på båda språken
 const TEXT = isEnglishPage
-    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 d", active: "Active days", streak: "Longest streak", best: "Best day", days: "days" }
-    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 d", active: "Aktiva dagar", streak: "Längsta svit", best: "Bästa dagen", days: "dagar" };
+    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 d", active: "Active days", repos: "Public repos", repoUnit: "repos", latest: "Latest commit", today: "Today", yesterday: "Yesterday", daysAgo: "days ago" }
+    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 d", active: "Aktiva dagar", repos: "Publika repon", repoUnit: "repon", latest: "Senaste commit", today: "Idag", yesterday: "Igår", daysAgo: "dagar sedan" };
+
+// En siffra med text under, samma utseende för alla fyra
+const statHtml = (name, value, unit) =>
+    `<div class="gh-stat"><dt>${name}</dt><dd><b>${value}</b> <span>${unit}</span></dd></div>`;
 
 const formatNumber = (n) => n.toLocaleString(LOCALE);
 
@@ -55,7 +59,8 @@ export async function initGithub() {
         grid.setAttribute("aria-label", `GitHub: ${label}`);
 
         drawCalendar(days, cal, months, grid);
-        stats.innerHTML = statsHtml(days);
+        // Bidragens två siffror först. Repo-siffrorna läggs till sist av showRecentRepos
+        stats.insertAdjacentHTML("afterbegin", statsHtml(days));
 
         card.hidden = false;
 
@@ -69,22 +74,27 @@ export async function initGithub() {
 }
 
 // "Senast aktiv i": de tre repon jag senast har pushat till, som länkar.
+// Samma data ger två siffror: antal publika repon och när jag senast committade.
 // Forks och profil-repot (nninnie/nninnie) räknas inte
 async function showRecentRepos() {
     const box = document.getElementById("ghRepos");
     const list = document.getElementById("ghRepoList");
-    if (!box || !list) return;
+    const stats = document.getElementById("ghStats");
+    if (!box || !list || !stats) return;
 
     try {
         const response = await fetch(REPOS_URL, { signal: AbortSignal.timeout(TIMEOUT_MS) });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
 
         const repos = (await response.json())
-            .filter((repo) => !repo.fork && repo.name.toLowerCase() !== "nninnie")
-            .slice(0, REPOS_TO_SHOW);
+            .filter((repo) => !repo.fork && repo.name.toLowerCase() !== "nninnie");
         if (!repos.length) return;
 
+        stats.insertAdjacentHTML("beforeend",
+            statHtml(TEXT.repos, formatNumber(repos.length), TEXT.repoUnit) + latestCommitHtml(repos[0].pushed_at));
+
         list.innerHTML = repos
+            .slice(0, REPOS_TO_SHOW)
             .map((repo) => {
                 const date = new Date(repo.pushed_at).toLocaleString(LOCALE, { day: "numeric", month: "short" });
                 return `<a class="gh-repo" href="${repo.html_url}" target="_blank" rel="noopener noreferrer">${repo.name}<span>${date}</span></a>`;
@@ -130,29 +140,22 @@ function drawCalendar(days, cal, months, grid) {
     grid.innerHTML = cells.join("");
 }
 
-// Fyra siffror: senaste 30 dagarna, aktiva dagar, längsta svit och bästa dagen
+// Två siffror från bidragen: senaste 30 dagarna och aktiva dagar
 function statsHtml(days) {
     const last30 = days.slice(-30).reduce((sum, day) => sum + day.count, 0);
     const active = days.filter((day) => day.count > 0).length;
 
-    let streak = 0;
-    let longest = 0;
-    days.forEach((day) => {
-        streak = day.count > 0 ? streak + 1 : 0;
-        longest = Math.max(longest, streak);
-    });
+    return statHtml(TEXT.last30, formatNumber(last30), TEXT.day)
+        + statHtml(TEXT.active, formatNumber(active), `/ ${days.length}`);
+}
 
-    const best = days.reduce((max, day) => (day.count > max.count ? day : max), days[0]);
-    const bestDate = new Date(best.date).toLocaleString(LOCALE, { day: "numeric", month: "short", timeZone: "UTC" });
+// "Idag", "Igår" eller "5 dagar sedan", räknat på kalenderdagar
+function latestCommitHtml(pushedAt) {
+    const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
+    const msPerDay = 24 * 60 * 60 * 1000;
+    const daysAgo = Math.round((startOfDay(new Date()) - startOfDay(new Date(pushedAt))) / msPerDay);
 
-    const tiles = [
-        [TEXT.last30, formatNumber(last30), TEXT.day],
-        [TEXT.active, formatNumber(active), `/ ${days.length}`],
-        [TEXT.streak, formatNumber(longest), TEXT.days],
-        [TEXT.best, formatNumber(best.count), bestDate]
-    ];
-
-    return tiles
-        .map(([name, value, unit]) => `<div class="gh-stat"><dt>${name}</dt><dd><b>${value}</b> <span>${unit}</span></dd></div>`)
-        .join("");
+    if (daysAgo <= 0) return statHtml(TEXT.latest, TEXT.today, "");
+    if (daysAgo === 1) return statHtml(TEXT.latest, TEXT.yesterday, "");
+    return statHtml(TEXT.latest, formatNumber(daysAgo), TEXT.daysAgo);
 }
