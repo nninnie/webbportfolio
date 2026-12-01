@@ -23,8 +23,8 @@ const LOCALE = isEnglishPage ? "en-US" : "sv-SE";
 
 // Texterna som JavaScript skriver, på båda språken
 const TEXT = isEnglishPage
-    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 d", active: "Active days", repos: "Public repos", repoUnit: "repos", latest: "Latest commit", today: "Today", yesterday: "Yesterday", daysAgo: "days ago" }
-    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 d", active: "Aktiva dagar", repos: "Publika repon", repoUnit: "repon", latest: "Senaste commit", today: "Idag", yesterday: "Igår", daysAgo: "dagar sedan" };
+    ? { total: "contributions in the last year", day: "contributions", last30: "Last 30 d", active: "Active days", repos: "Public repos", repoUnit: "repos", latest: "Latest commit", today: "Today", yesterday: "Yesterday", at: "at" }
+    : { total: "bidrag senaste året", day: "bidrag", last30: "Senaste 30 d", active: "Aktiva dagar", repos: "Publika repon", repoUnit: "repon", latest: "Senaste commit", today: "Idag", yesterday: "Igår", at: "kl" };
 
 // En siffra med text under, samma utseende för alla fyra
 const statHtml = (name, value, unit) =>
@@ -149,13 +149,20 @@ function statsHtml(days) {
         + statHtml(TEXT.active, formatNumber(active), `/ ${days.length}`);
 }
 
-// "Idag", "Igår" eller "5 dagar sedan", räknat på kalenderdagar
+// "Idag kl 14:32", "Igår kl 09:10" eller "28 nov kl 19:37".
+// Tiden visas i besökarens egen tidszon
 function latestCommitHtml(pushedAt) {
+    const pushed = new Date(pushedAt);
     const startOfDay = (date) => new Date(date.getFullYear(), date.getMonth(), date.getDate());
     const msPerDay = 24 * 60 * 60 * 1000;
-    const daysAgo = Math.round((startOfDay(new Date()) - startOfDay(new Date(pushedAt))) / msPerDay);
+    const daysAgo = Math.round((startOfDay(new Date()) - startOfDay(pushed)) / msPerDay);
 
-    if (daysAgo <= 0) return statHtml(TEXT.latest, TEXT.today, "");
-    if (daysAgo === 1) return statHtml(TEXT.latest, TEXT.yesterday, "");
-    return statHtml(TEXT.latest, formatNumber(daysAgo), TEXT.daysAgo);
+    const time = pushed.toLocaleTimeString(LOCALE, { hour: "2-digit", minute: "2-digit" });
+
+    let day;
+    if (daysAgo <= 0) day = TEXT.today;
+    else if (daysAgo === 1) day = TEXT.yesterday;
+    else day = pushed.toLocaleString(LOCALE, { day: "numeric", month: "short" }).replace(".", "");
+
+    return statHtml(TEXT.latest, day, `${TEXT.at} ${time}`);
 }
