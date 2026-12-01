@@ -655,6 +655,7 @@ body.light .gh-card {
     font-size: 0.7rem;
     color: var(--oneui-muted);
     line-height: 1.3;
+    white-space: nowrap; /* "Senaste commit" på en rad */
 }
 
 .gh-stat dd {
