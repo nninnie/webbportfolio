@@ -491,16 +491,74 @@ body.light .gh-card {
     --gh: #db2777;
 }
 
-/* Rubrik, kalender, siffror och länkraden längst ner (den hamnar i botten) */
+/* Rubrik, kalender, siffror, förklaring, repon och länkraden.
+   margin-top: auto skjuter länkraden till botten av kortet */
 .gh-card {
     padding: 20px 22px 18px;
-    display: grid;
-    grid-template-rows: auto auto auto 1fr;
+    display: flex;
+    flex-direction: column;
     gap: 14px;
 }
 
 .gh-foot {
-    align-self: end;
+    margin-top: auto;
+}
+
+/* Förklaringen ska bara synas för den som letar: liten, kursiv och svagt lila */
+.gh-note {
+    margin: -6px 0 0;
+    font-size: 0.66rem;
+    font-style: italic;
+    color: color-mix(in srgb, var(--purple) 70%, transparent);
+}
+
+/* "Senast aktiv i" + tre repon som små chips */
+.gh-repos {
+    display: grid;
+    gap: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--oneui-line);
+}
+
+.gh-repos[hidden] {
+    display: none;
+}
+
+.gh-repos-label {
+    font-size: 0.75rem;
+    color: var(--oneui-muted);
+}
+
+.gh-repo-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.gh-repo {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 99px;
+    background: var(--chip-bg);
+    border: 1px solid var(--chip-border);
+    color: var(--oneui-text);
+    font-size: 0.76rem;
+    font-weight: 500;
+    text-decoration: none;
+    transition: border-color 0.2s;
+}
+
+.gh-repo span {
+    font-size: 0.7rem;
+    font-weight: 400;
+    color: var(--oneui-muted);
+}
+
+.gh-repo:hover,
+.gh-repo:focus-visible {
+    border-color: var(--gh);
 }
 
 .gh-card[hidden] {
