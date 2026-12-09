@@ -26,43 +26,57 @@
     z-index: 10000;
 }
 
-/* VÄDER: stor temperatur och två rader bredvid (☁️ Mulet / Stockholm) */
+/* VÄDER: som vädret i telefonen i Kontakt, men utan ram:
+   stor emoji, stor temperatur och ort + väder på två rader */
 .weather-box {
     display: flex;
     align-items: center;
-    gap: 0.55rem;
+    gap: 0.5rem;
 }
 
 /* base.css ger alla span en egen storlek, så varje del får sin storlek här */
+.weather-emoji {
+    font-size: 1.9rem;
+    line-height: 1;
+}
+
 .weather {
-    font-size: 1.5rem;
+    font-size: 1.75rem;
     font-weight: 600;
     line-height: 1;
-    letter-spacing: -0.03em;
+    letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
 .weather-text {
     display: flex;
     flex-direction: column;
+    margin-left: 0.4rem;
     line-height: 1.2;
 }
 
-.weather-cond,
-.weather-cond span {
-    font-size: 0.75rem;
-}
-
 .weather-location {
-    font-size: 0.7rem;
-    opacity: 0.6;
+    font-size: 0.8rem;
+    font-weight: 600;
 }
 
-/* Smal mobil: bara temperaturen och emojin */
+.weather-desc {
+    font-size: 0.7rem;
+    opacity: 0.8;
+}
+
+/* Smal mobil: bara emojin och temperaturen, lite mindre */
 @media (max-width: 479px) {
-    .weather-location,
-    #weatherNavDesc {
+    .weather-text {
         display: none;
+    }
+
+    .weather-emoji {
+        font-size: 1.5rem;
+    }
+
+    .weather {
+        font-size: 1.4rem;
     }
 }
 
