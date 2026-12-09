@@ -48,7 +48,7 @@ const EN = {
     "now.2": "Projects",
     "now.3": "What I'm building",
     "now.4": "Ongoing",
-    "now.5": "TDD exam project",
+    "now.5": "Snooker Tournament API",
     "now.6": "Nov – Dec 2026",
     "now.7": "Upcoming",
     "now.8": "Own project",
