@@ -46,12 +46,13 @@
 <header class="navbar">
     <nav aria-label="Huvudmeny" data-i18n-attr="aria-label:header.1.aria-label">
 
-        <!-- Väder till vänster -->
+        <!-- Väder som widgeten i telefonen: emoji, temperatur, ort och väder -->
         <div class="weather-box">
+            <span id="weatherNavIcon" class="weather-emoji" aria-hidden="true">🌡️</span>
             <span id="weather" class="weather">--°</span>
             <span class="weather-text">
-                <span class="weather-cond"><span id="weatherNavIcon" aria-hidden="true"></span> <span id="weatherNavDesc"></span></span>
                 <span id="weatherLocation" class="weather-location">Stockholm</span>
+                <span id="weatherNavDesc" class="weather-desc"></span>
             </span>
         </div>
 
@@ -101,8 +102,6 @@
             </select>
 
 
-        <!-- Glödlinjen: visar hur långt ner på sidan man har scrollat -->
-        <span class="nav-progress" aria-hidden="true"></span>
     </nav>
 
     <!-- Mobilmeny som glider ner -->
