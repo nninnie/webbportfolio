@@ -26,57 +26,48 @@
     z-index: 10000;
 }
 
-/* VÄDER: som vädret i telefonen i Kontakt, men utan ram:
-   stor emoji, stor temperatur och ort + väder på två rader */
+/* VÄDER: emoji, temperatur och ort + väder på två rader, utan ram.
+   .weather-box framför varje regel, så att inga andra span-regler tar över. */
 .weather-box {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.35rem;
 }
 
-/* base.css ger alla span en egen storlek, så varje del får sin storlek här */
-.weather-emoji {
-    font-size: 1.9rem;
+.weather-box .weather-emoji {
+    font-size: 1.25rem;
     line-height: 1;
 }
 
-.weather {
-    font-size: 1.75rem;
+.weather-box .weather {
+    font-size: 1.15rem;
     font-weight: 600;
     line-height: 1;
     letter-spacing: -0.02em;
     font-variant-numeric: tabular-nums;
 }
 
-.weather-text {
+.weather-box .weather-text {
     display: flex;
     flex-direction: column;
-    margin-left: 0.4rem;
+    margin-left: 0.3rem;
     line-height: 1.2;
 }
 
-.weather-location {
-    font-size: 0.8rem;
+.weather-box .weather-location {
+    font-size: 0.72rem;
     font-weight: 600;
 }
 
-.weather-desc {
-    font-size: 0.7rem;
-    opacity: 0.8;
+.weather-box .weather-desc {
+    font-size: 0.66rem;
+    opacity: 0.75;
 }
 
-/* Smal mobil: bara emojin och temperaturen, lite mindre */
+/* Smal mobil: bara emojin och temperaturen */
 @media (max-width: 479px) {
-    .weather-text {
+    .weather-box .weather-text {
         display: none;
-    }
-
-    .weather-emoji {
-        font-size: 1.5rem;
-    }
-
-    .weather {
-        font-size: 1.4rem;
     }
 }
 

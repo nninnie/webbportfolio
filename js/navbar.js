@@ -1,5 +1,5 @@
 /* -----------------------------------------
-   🍔 NAVBAR – mobilmeny och skugga vid scroll
+   🍔 NAVBAR – mobilmeny, skugga och glödlinje vid scroll
 ----------------------------------------- */
 
 export function initNavbar() {
@@ -24,8 +24,15 @@ export function initNavbar() {
         link.addEventListener("click", () => setMenu(false));
     });
 
-    // Klassen .scrolled ger navbaren skugga när man scrollat ner
-    window.addEventListener("scroll", () => {
+    // Skugga när man scrollat ner, och glödlinjen: --scroll går från 0 (överst) till 1 (längst ner)
+    function onScroll() {
         nav.classList.toggle("scrolled", window.scrollY > 10);
-    }, { passive: true });
+
+        const max = document.documentElement.scrollHeight - window.innerHeight;
+        const progress = max > 0 ? window.scrollY / max : 0;
+        nav.style.setProperty("--scroll", progress.toFixed(3));
+    }
+
+    window.addEventListener("scroll", () => requestAnimationFrame(onScroll), { passive: true });
+    onScroll();
 }
