@@ -19,6 +19,7 @@ const EN = {
     "navLinks.5": "Download CV",
     "themeToggle.1.aria-label": "Switch theme",
     "languageToggle.1.aria-label": "Switch language",
+    "languageToggle.2": "EN",
     "header.2": "Language",
     "mobileMenu.1": "About me",
     "mobileMenu.2": "Skills",

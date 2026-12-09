@@ -31,6 +31,7 @@
     <link rel="stylesheet" href="css/theme-light.css">
     <link rel="stylesheet" href="css/premium.css">
     <link rel="stylesheet" href="css/oneui.css">
+    <link rel="stylesheet" href="css/navbar-premium.css">
     <!-- Typsnitt och ikoner: ansluter tidigt, en enda förfrågan för typsnitten,
          och ikonerna laddas utan att blockera att sidan visas -->
     <!-- Typsnitten ligger på den egna sajten (css/fonts.css), de viktigaste laddas först -->
@@ -47,8 +48,11 @@
 
         <!-- Väder till vänster -->
         <div class="weather-box">
-        <span id="weather" class="weather">--°C</span>
-        <span id="weatherLocation" class="weather-location">Stockholm</span>
+            <span id="weather" class="weather">--°</span>
+            <span class="weather-text">
+                <span class="weather-cond"><span id="weatherNavIcon" aria-hidden="true"></span> <span id="weatherNavDesc"></span></span>
+                <span id="weatherLocation" class="weather-location">Stockholm</span>
+            </span>
         </div>
 
 
@@ -79,6 +83,7 @@
 <!-- SPRÅK BUTTON -->
 <button type="button" id="languageToggle" class="icon-btn" aria-label="Ändra språk" data-i18n-attr="aria-label:languageToggle.1.aria-label">
     <span class="mode-icon">🌍</span>
+    <span class="lang-code" data-i18n="languageToggle.2">SV</span>
 </button>
 
 
@@ -96,6 +101,8 @@
             </select>
 
 
+        <!-- Glödlinjen: visar hur långt ner på sidan man har scrollat -->
+        <span class="nav-progress" aria-hidden="true"></span>
     </nav>
 
     <!-- Mobilmeny som glider ner -->

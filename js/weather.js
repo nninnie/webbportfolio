@@ -63,7 +63,9 @@ export async function initWeather() {
         const desc = isEnglishPage ? weather.en : weather.sv;
 
         // Samma data visas på flera ställen
-        setText("weather", `${temp}°C ${icon}`);             // navbar
+        setText("weather", `${temp}°`);                   // navbar
+        setText("weatherNavIcon", icon);
+        setText("weatherNavDesc", desc);
         setText("weatherIcon", icon);                        // enhetens widget
         setText("weatherTemp", `${temp}°`);
         setText("weatherDesc", desc);
@@ -72,5 +74,6 @@ export async function initWeather() {
     } catch (err) {
         console.error("Weather error:", err);
         setText("weatherDesc", isEnglishPage ? "Weather unavailable" : "Väder saknas");
+        setText("weatherNavDesc", isEnglishPage ? "No weather" : "Inget väder");
     }
 }
