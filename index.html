@@ -463,24 +463,19 @@
 
 
 
-        <!-- JOBB + LIA + KURSER: att jag söker jobb, LIA-platsen och kurserna fram till dess -->
+        <!-- JOBB + STATUS: att jag söker jobb, och en ruta som följer datumen
+             (kurser före LIA → LIA → examensarbete). js/status-widget.js byter innehåll,
+             det som står här syns bara om JavaScript inte körs. -->
         <div class="lia-stack">
-            <!-- LIA-KORTET DOLT till 8 mars 2027, då LIA:n börjar. Ta bort kommentaren för att visa det igen.
-            <div class="lia-widget">
-                <span class="lia-status"><span class="lia-dot" aria-hidden="true"></span><span>LIA hos <a href="https://www.dekiru.se/sv/" target="_blank" rel="noopener" class="lia-link">Dekiru</a></span></span>
-                <strong class="lia-dates">8 mars – 28 maj 2027</strong>
-                <span class="lia-sub">+ 30 aug – 19 nov 2027</span>
-            </div>
-            -->
-
             <!-- Söker jobb: samma text som överst i CV:na -->
             <div class="lia-widget job-widget">
                 <span class="lia-status"><span class="lia-dot" aria-hidden="true"></span><span data-i18n="contact.14">Söker jobb</span></span>
-                <strong class="lia-dates" data-i18n="contact.15">Från januari 2028</strong>
-                <span class="lia-sub" data-i18n="contact.16">Examen december 2027 · Stockholm eller distans</span>
+                <strong class="lia-dates" id="jobDates" data-i18n="contact.15">Från januari 2028</strong>
+                <span class="lia-sub" data-i18n="contact.16">Examen december 2027</span>
+                <span class="lia-sub" data-i18n="contact.17">Stockholm eller distans</span>
             </div>
 
-            <div class="lia-widget courses-widget">
+            <div class="lia-widget courses-widget" id="statusWidget">
                 <span class="lia-status" data-i18n="contact.1"><span class="lia-glyph" aria-hidden="true"></span>Kurser före LIA</span>
                 <ul class="course-list">
                     <li><span data-i18n="contact.2">Testdriven utveckling</span><span class="lia-sub" data-i18n="contact.3">30 nov – 25 dec</span></li>

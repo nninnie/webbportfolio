@@ -14,6 +14,7 @@ import { initHeroTyping } from "./hero-typing.js";
 import { initContact } from "./contact.js";
 import { initProjects } from "./projects.js";
 import { initCourses } from "./courses.js";
+import { initStatusWidget } from "./status-widget.js";
 import { initReveal } from "./reveal.js";
 import { initScroll } from "./scroll.js";
 import { initGithub } from "./github.js";
@@ -27,6 +28,7 @@ initHeroTyping();
 initContact();
 initProjects();
 initCourses();
+initStatusWidget(); // rutan i Kontakt som följer datumen
 initReveal();
 initScroll();
 initGithub();       // async – rutan visas när GitHub-datan har kommit

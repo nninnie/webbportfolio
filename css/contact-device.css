@@ -758,12 +758,59 @@ body.light .device-frame .nav-back {
     white-space: nowrap;
 }
 
+/* Kursen som pågår: fetstil och en grön prick, samma gröna som "Söker jobb" */
+.course-list li.is-now > span:first-child {
+    font-weight: 600;
+}
+
+.course-list li.is-now > span:first-child::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 0.4rem;
+    border-radius: 50%;
+    vertical-align: 1px;
+    background: #3ddc84;
+    box-shadow: 0 0 6px #3ddc84;
+}
+
 /* Skrivbordsikoner: dolda på mobil och surfplatta */
 .desktop-icons {
     display: none;
 }
 
 .lia-widget { width: 100%; }
+
+/* Mobil och surfplatta: lite mindre text och luft i rutorna, så att kursnamn
+   och datum får plats på en rad (telefon från 320 px, iPad där rutorna är ca 210 px) */
+@media (max-width: 1199px) {
+    .lia-stack .lia-widget {
+        padding: 0.75rem 0.85rem;
+    }
+
+    .lia-stack .lia-status {
+        font-size: 0.75rem;
+    }
+
+    .lia-stack .lia-dates {
+        font-size: 0.98rem;
+    }
+
+    .lia-stack .lia-sub,
+    .course-list,
+    .course-list li {
+        font-size: 0.68rem;
+    }
+
+    .course-list li {
+        gap: 0.35rem;
+    }
+
+    .course-list li > span:first-child {
+        white-space: nowrap;
+    }
+}
 
 @media (max-width: 767px) {
     /* Ikonerna skalar med telefonens bredd, som på en riktig telefon */
