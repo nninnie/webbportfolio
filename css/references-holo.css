@@ -40,9 +40,12 @@
     opacity: 1;
 }
 
+/* Vald kontakt: glöd i --glow, blå i mörkt läge och rosa i ljust */
 .holo-contact.is-active {
-    border-color: rgba(159, 77, 255, 0.7);
-    box-shadow: 0 0 18px -4px #9f4dff;
+    border-color: color-mix(in srgb, var(--glow) 65%, transparent);
+    box-shadow:
+        0 0 8px color-mix(in srgb, var(--glow) 45%, transparent),
+        0 0 18px color-mix(in srgb, var(--glow) 25%, transparent);
 }
 
 .holo-contact:focus-visible,
@@ -60,12 +63,18 @@
 
 /* Initialerna: samma knoppar som förut, lite rundare.
    #reference behövs för att vinna över bubblornas placering i oneui.css */
+/* Initialrutorna: tunn kant och mjuk glöd i --glow (färgväljarens färg),
+   svagare än profilbilden så att allt hänger ihop */
 #reference .chat.holo .holo-av {
     position: static;
     width: 42px;
     height: 42px;
     border-radius: 14px;
     flex: none;
+    border: 1.5px solid color-mix(in srgb, var(--glow) 60%, transparent);
+    box-shadow:
+        0 0 8px color-mix(in srgb, var(--glow) 50%, transparent),
+        0 0 16px color-mix(in srgb, var(--glow) 25%, transparent);
 }
 
 #reference .chat.holo .holo-av-big {
@@ -82,8 +91,10 @@
     border-radius: 24px;
     padding: 28px 30px 72px;
     background: linear-gradient(160deg, rgba(123, 107, 255, 0.16), rgba(255, 0, 200, 0.06));
-    border: 1px solid rgba(159, 77, 255, 0.45);
-    box-shadow: 0 0 30px -12px #9f4dff;
+    border: 1px solid color-mix(in srgb, var(--glow) 55%, transparent);
+    box-shadow:
+        0 0 12px color-mix(in srgb, var(--glow) 35%, transparent),
+        0 0 28px color-mix(in srgb, var(--glow) 20%, transparent);
 }
 
 /* Hologramrutnätet: tunna vågräta linjer */
@@ -197,15 +208,9 @@ body.light .holo-contact {
     border-color: rgba(255, 255, 255, 0.95);
 }
 
-body.light .holo-contact.is-active {
-    border-color: #f4a3d4;
-    box-shadow: 0 0 18px -4px #ee6fd0;
-}
-
+/* Ljust läge: samma glöd som ovan via --glow, bara bakgrunden ändras */
 body.light .holo-card {
     background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(253, 228, 208, 0.6));
-    border-color: #f4b8d8;
-    box-shadow: 0 0 30px -12px #ee6fd0;
 }
 
 body.light .holo-card::before {

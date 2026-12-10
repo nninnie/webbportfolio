@@ -17,8 +17,9 @@
     opacity: 0.45;
 }
 
+/* Ljust läge: mindre genomskinlig, så att den syns lika mycket som i mörkt */
 body.light #starfield {
-    opacity: 0.45;
+    opacity: 0.75;
 }
 
 /* ---------- Knopparna i ljust läge ---------- */
