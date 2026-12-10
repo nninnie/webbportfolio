@@ -6,7 +6,7 @@
    Om API:t inte svarar förblir kortet dolt.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 const GITHUB_URL = "https://github-contributions-api.jogruber.de/v4/nninnie?y=last";
 

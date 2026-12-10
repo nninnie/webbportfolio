@@ -6,7 +6,7 @@
    Språket väljs med knappen i menyn (sparas i webbläsaren) eller ?lang=en i länken.
 ----------------------------------------- */
 
-import { isEnglishPage, language } from "./utils.js";
+import { isEnglishPage, language } from "./utils.js?v=2";
 
 const EN = {
     "page.1": "Skip to content",

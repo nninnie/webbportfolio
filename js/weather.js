@@ -2,7 +2,7 @@
    🌤️ VÄDER – Open-Meteo (gratis API, ingen nyckel behövs)
 ----------------------------------------- */
 
-import { isEnglishPage, setText } from "./utils.js";
+import { isEnglishPage, setText } from "./utils.js?v=2";
 
 const WEATHER_URL =
     "https://api.open-meteo.com/v1/forecast?latitude=59.3293&longitude=18.0686&current_weather=true";

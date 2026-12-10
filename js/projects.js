@@ -4,7 +4,7 @@
    Ordningen är den en arbetsgivare bör se dem i: det viktigaste först.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 // icon = linjeikon i image/projects (Lucide, ISC-licens)
 const projectsSv = {

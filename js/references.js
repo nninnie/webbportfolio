@@ -9,7 +9,7 @@
    och för den som valt minskad rörelse.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 const BYT_EFTER = 7000;   // millisekunder mellan bytena
 const SVG = "http://www.w3.org/2000/svg";
