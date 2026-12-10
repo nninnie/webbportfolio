@@ -1,0 +1,65 @@
+/* =========================================================
+   glod.css
+   Stjärnbilden i bakgrunden
+   och knopparna i ljust läge i samma färg (magenta till aprikos).
+   Laddas sist så att reglerna här vinner över oneui.css.
+   ========================================================= */
+
+/* ---------- Stjärnbilden ---------- */
+/* Canvasen skapas av js/starfield.js och ligger bakom allt innehåll */
+#starfield {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: 0.45;
+}
+
+body.light #starfield {
+    opacity: 0.45;
+}
+
+/* ---------- Knopparna i ljust läge ---------- */
+/* Samma färg på alla: initialerna, ikonerna, bockarna och den aktiva fliken */
+body.light {
+    --knopp: linear-gradient(135deg, #ee6fd0, #f6a96b);
+}
+
+body.light .msg-avatar,
+body.light .msg-avatar.av-1,
+body.light .msg-avatar.av-2,
+body.light .msg-avatar.av-3,
+body.light .msg-avatar.av-4,
+body.light .msg-avatar.av-group,
+body.light .win-icon,
+body.light .folder-icon-box,
+body.light .prow-icon,
+body.light .lia-glyph,
+body.light .course.done .course-dot {
+    background: var(--knopp);
+    color: #ffffff;
+    text-shadow: none;
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    box-shadow: 0 8px 18px -8px rgba(238, 111, 208, 0.7);
+}
+
+/* Symbolerna i knopparna blir vita */
+body.light .prow-icon .glyph,
+body.light .folder-icon-box .glyph,
+body.light .lia-glyph .glyph,
+body.light .win-icon .proj-glyph {
+    background: #ffffff;
+    filter: none;
+}
+
+body.light .course.done .course-dot::before {
+    color: #ffffff;
+}
+
+/* ---------- Glödlinjen i navbaren i ljust läge ---------- */
+body.light .nav-progress {
+    background: linear-gradient(90deg, #ee6fd0, #f6a96b);
+    box-shadow: 0 0 8px rgba(238, 111, 208, 0.7);
+}
