@@ -37,4 +37,4 @@ initScroll();
 initGithub();       // async – rutan visas när GitHub-datan har kommit
 initStarfield();    // punkterna och linjerna i bakgrunden
 initSkills();       // Kunskaper som SQL-konsol
-initReferences();   // Referenserna som hologramkort
+initReferences();   // Referenserna som ett nätverk
