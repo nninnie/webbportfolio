@@ -1,0 +1,215 @@
+/* =========================================================
+   skills-console.css
+   Kunskaper som en SQL-konsol (js/skills.js).
+   Varje skill har en färg som är samma i båda lägena:
+   klar och glödande i mörkt läge, lite mjukare i ljust läge.
+   ========================================================= */
+
+.sql-console {
+    font-family: Consolas, "Cascadia Code", monospace;
+    font-size: 0.9rem;
+    margin-top: 0.5rem;
+}
+
+/* ---------- Flikarna ---------- */
+.sql-tabs {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.sql-tab {
+    font: 500 0.82rem Poppins, sans-serif;
+    color: inherit;
+    padding: 6px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.04);
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+}
+
+.sql-tab:hover {
+    border-color: rgba(123, 107, 255, 0.6);
+}
+
+.sql-tab.is-active {
+    background: rgba(123, 107, 255, 0.25);
+    border-color: rgba(123, 107, 255, 0.6);
+}
+
+.sql-tab:focus-visible {
+    outline: 2px solid #9f4dff;
+    outline-offset: 2px;
+}
+
+.sql-live {
+    order: 1;               /* flikarna skapas efter den i HTML, men den ska stå sist */
+    margin-left: auto;
+    font: 0.75rem Poppins, sans-serif;
+    color: #7ee0a1;
+}
+
+/* ---------- Frågan ---------- */
+.sql-query {
+    background: rgba(0, 0, 0, 0.35);
+    border-radius: 14px;
+    padding: 12px 14px;
+    margin: 14px 0;
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+.sql-k { color: #ff6fb1; }
+.sql-s { color: #7ee0a1; }
+.sql-c { color: #7f87c8; }
+
+/* ---------- Resultattabellen ---------- */
+.sql-result {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.sql-result th {
+    text-align: left;
+    font-weight: 500;
+    color: #8f93c0;
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.sql-result td {
+    padding: 12px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    vertical-align: middle;
+}
+
+/* Strecket under namnet, i skillens egen färg */
+.sql-name {
+    position: relative;
+    display: inline-block;
+    padding-bottom: 4px;
+    font-family: Poppins, sans-serif;
+}
+
+.sql-name::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 140px;
+    max-width: 100%;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--c);
+    box-shadow: 0 0 8px var(--c);
+}
+
+/* Ett glödande segment per projekt */
+.sql-seg {
+    display: inline-flex;
+    gap: 4px;
+    vertical-align: middle;
+}
+
+.sql-seg i {
+    width: 20px;
+    height: 6px;
+    border-radius: 3px;
+    background: rgba(140, 140, 180, 0.18);
+}
+
+.sql-seg i.on {
+    background: var(--c);
+    box-shadow: 0 0 8px var(--c);
+}
+
+.sql-count {
+    font: 0.75rem Poppins, sans-serif;
+    opacity: 0.7;
+    margin-left: 12px;
+}
+
+/* Projektnamnen visas när man pekar på raden */
+.sql-list {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    font: 0.72rem Poppins, sans-serif;
+    opacity: 0;
+    transition: max-height 0.25s ease, opacity 0.25s ease, margin 0.25s ease;
+}
+
+.sql-result tr:hover .sql-list {
+    max-height: 3em;
+    opacity: 0.75;
+    margin-top: 6px;
+}
+
+/* Färgerna per rad: lila, röd, blå, grön, gul, rosa */
+.sql-c1 { --c: #9b4dff; }
+.sql-c2 { --c: #ff5a3c; }
+.sql-c3 { --c: #4da3ff; }
+.sql-c4 { --c: #3fd68a; }
+.sql-c5 { --c: #ffb84d; }
+.sql-c6 { --c: #ff5fa8; }
+
+/* ---------- Ljust läge ---------- */
+body.light .sql-c1 { --c: #b07cff; }
+body.light .sql-c2 { --c: #ff8a70; }
+body.light .sql-c3 { --c: #6fb4ff; }
+body.light .sql-c4 { --c: #4fcf90; }
+body.light .sql-c5 { --c: #ffbe5c; }
+body.light .sql-c6 { --c: #ff7fb8; }
+
+body.light .sql-name::after,
+body.light .sql-seg i.on {
+    box-shadow: 0 0 5px var(--c);
+    opacity: 0.85;
+}
+
+body.light .sql-tab {
+    border-color: rgba(238, 111, 208, 0.25);
+    background: rgba(255, 255, 255, 0.55);
+}
+
+/* Den aktiva fliken är en knopp: magenta till aprikos */
+body.light .sql-tab.is-active {
+    background: linear-gradient(135deg, #ee6fd0, #f6a96b);
+    border-color: rgba(255, 255, 255, 0.6);
+    color: #ffffff;
+    box-shadow: 0 8px 18px -8px rgba(238, 111, 208, 0.7);
+}
+
+body.light .sql-live { color: #23874c; }
+
+body.light .sql-query {
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(238, 111, 208, 0.18);
+}
+
+body.light .sql-k { color: #d63fb0; }
+body.light .sql-s { color: #e07a1f; }
+body.light .sql-c { color: #b896aa; }
+
+body.light .sql-result th {
+    color: #a0708c;
+    border-color: rgba(238, 111, 208, 0.2);
+}
+
+body.light .sql-result td {
+    border-color: rgba(238, 111, 208, 0.1);
+}
+
+/* ---------- Mobil ---------- */
+/* Typkolumnen göms och segmenten blir mindre så att allt får plats */
+@media (max-width: 600px) {
+    .sql-console { font-size: 0.8rem; }
+    .sql-query { white-space: normal; }
+    .sql-result th:nth-child(2),
+    .sql-result td:nth-child(2) { display: none; }
+    .sql-seg i { width: 9px; }
+    .sql-count { margin-left: 8px; }
+    .sql-name::after { width: 100px; }
+}
