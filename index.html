@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="css/oneui.css">
     <link rel="stylesheet" href="css/navbar-premium.css?v=2">
     <link rel="stylesheet" href="css/glod.css?v=1">
+    <link rel="stylesheet" href="css/skills-console.css?v=1">
     <link rel="stylesheet" href="css/references-holo.css?v=1">
     <!-- Typsnitt och ikoner: ansluter tidigt, en enda förfrågan för typsnitten,
          och ikonerna laddas utan att blockera att sidan visas -->
@@ -210,61 +211,13 @@
     <div class="oneui-frame glass">
         <p class="oneui-intro" data-i18n="skills.2">Det jag arbetar mest med inom <span class="key-pink">.NET</span>, webbutveckling och <span class="key-blue">UX/UI</span>.</p>
 
-        <div class="folders">
-            <div class="glass folder">
-                <div class="folder-head"><span class="folder-icon-box" aria-hidden="true"><span class="glyph glyph-server"></span></span><div><h3>Backend</h3></div></div>
-                <ul class="skill-apps">
-                    <li><span class="skill-icon"><img src="image/skills/csharp.svg" alt="" width="34" height="34"></span>C# / .NET</li>
-                    <li><span class="skill-icon"><img src="image/skills/microsoftsqlserver.svg" alt="" width="34" height="34"></span>SQL Server</li>
-                    <li><span class="skill-icon"><img src="image/skills/postman.svg" alt="" width="34" height="34"></span>REST API</li>
-                    <li><span class="skill-icon"><img src="image/skills/dotnetcore.svg" alt="" width="34" height="34"></span>ASP.NET Core</li>
-                    <li><span class="skill-icon"><img src="image/skills/sqlite.svg" alt="" width="34" height="34"></span>SQLite</li>
-                </ul>
-                <ul class="stack-chips">
-                    <li>EF Core</li>
-                    <li>LINQ</li>
-                    <li>Web API</li>
-                    <li>MVC</li>
-                    <li>Razor Pages</li>
-                    <li>Identity</li>
-                    <li>SQL</li>
-                    <li data-i18n="skills.3">Tester (MSTest)</li>
-                </ul>
+        <!-- Kunskaper som en SQL-konsol. Flikarna och tabellen fylls i av js/skills.js -->
+        <div class="sql-console" id="skillConsole">
+            <div class="sql-tabs" role="tablist" aria-label="Kategorier" data-i18n-attr="aria-label:skills.10">
+                <span class="sql-live" aria-hidden="true">● skills.db</span>
             </div>
-
-            <div class="glass folder">
-                <div class="folder-head"><span class="folder-icon-box" aria-hidden="true"><span class="glyph glyph-palette"></span></span><div><h3>Frontend</h3></div></div>
-                <ul class="skill-apps">
-                    <li><span class="skill-icon"><img src="image/skills/html5.svg" alt="" width="34" height="34"></span>HTML5</li>
-                    <li><span class="skill-icon"><img src="image/skills/css3.svg" alt="" width="34" height="34"></span>CSS3</li>
-                    <li><span class="skill-icon"><img src="image/skills/javascript.svg" alt="" width="34" height="34"></span>JavaScript</li>
-                    <li><span class="skill-icon"><img src="image/skills/bootstrap.svg" alt="" width="34" height="34"></span>Bootstrap</li>
-                    <li><span class="skill-icon"><img src="image/skills/figma.svg" alt="" width="34" height="34"></span>UX/UI</li>
-                </ul>
-                <ul class="stack-chips">
-                    <li data-i18n="skills.4">Responsiv design</li>
-                    <li data-i18n="skills.5">Tillgänglighet (WCAG)</li>
-                </ul>
-            </div>
-
-            <div class="glass folder wide">
-                <div class="folder-head"><span class="folder-icon-box" aria-hidden="true"><span class="glyph glyph-wrench"></span></span><div><h3 data-i18n="skills.6">Verktyg</h3></div></div>
-                <ul class="skill-apps">
-                    <li><span class="skill-icon"><img src="image/skills/git.svg" alt="" width="34" height="34"></span>Git</li>
-                    <li><span class="skill-icon"><span class="mask-icon mask-github" aria-hidden="true"></span></span>GitHub</li>
-                    <li><span class="skill-icon"><img src="image/skills/visualstudio.svg" alt="" width="34" height="34"></span>Visual Studio</li>
-                    <li><span class="skill-icon"><img src="image/skills/vscode.svg" alt="" width="34" height="34"></span>VS Code</li>
-                    <li><span class="skill-icon"><img src="image/skills/azure.svg" alt="" width="34" height="34"></span>Azure</li>
-                    <li><span class="skill-icon"><img src="image/skills/githubactions.svg" alt="" width="34" height="34"></span>GitHub Actions</li>
-                    <li><span class="skill-icon"><img src="image/skills/swagger.svg" alt="" width="34" height="34"></span>Swagger</li>
-                </ul>
-                <ul class="stack-chips">
-                    <li>SOLID</li>
-                    <li data-i18n="skills.7">Designmönster</li>
-                    <li>Scrum</li>
-                    <li>CI/CD</li>
-                </ul>
-            </div>
+            <div class="sql-query" aria-hidden="true"></div>
+            <table class="sql-result"></table>
         </div>
 
     </div>
