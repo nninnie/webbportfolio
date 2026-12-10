@@ -36,8 +36,9 @@ export function initStarfield() {
 
     function rita() {
         const ljust = document.body.classList.contains("light");
-        const linje = ljust ? "238, 111, 208" : "154, 140, 255";   // rosa / lila
-        const prick = ljust ? "#f6a96b" : "#c9c6ff";              // aprikos / ljuslila
+        // Ljust läge har mörkare toner, så att den syns lika bra på den ljusa bakgrunden
+        const linje = ljust ? "212, 63, 170" : "154, 140, 255";    // rosa / lila
+        const prick = ljust ? "#ec7a32" : "#c9c6ff";              // aprikos / ljuslila
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 

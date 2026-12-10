@@ -466,6 +466,9 @@ body.light .glass {
    GitHub-kortet tar resten av höjden, så att kolumnerna slutar i jämnhöjd */
 .now-side {
     display: grid;
+    /* minmax(0, 1fr): kolumnen får krympa, så att GitHub-kalendern
+       scrollar inuti kortet i stället för att göra sidan bredare på mobil */
+    grid-template-columns: minmax(0, 1fr);
     grid-template-rows: auto 1fr;
     gap: 18px;
 }
@@ -515,6 +518,7 @@ body.light .gh-card {
 /* "Senast aktiv i" + tre repon som små chips */
 .gh-repos {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 8px;
     padding-top: 12px;
     border-top: 1px solid var(--oneui-line);
@@ -529,29 +533,41 @@ body.light .gh-card {
     color: var(--oneui-muted);
 }
 
+/* De två senaste repona på en rad med hela namn. Får ett inte plats
+   hamnar det på rad två, som är dold (max-height + overflow: hidden) */
 .gh-repo-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 6px;
+    gap: 20px 4px;
+    max-height: 28px;
+    overflow: hidden;
+}
+
+/* Mobil: korten står under varandra, så två rader går bra */
+@media (max-width: 600px) {
+    .gh-repo-list {
+        row-gap: 6px;
+        max-height: none;
+    }
 }
 
 .gh-repo {
-    display: inline-flex;
-    align-items: baseline;
-    gap: 6px;
-    padding: 5px 10px;
+    flex-shrink: 0;
+    padding: 4px 7px;
     border-radius: 99px;
     background: var(--chip-bg);
     border: 1px solid var(--chip-border);
     color: var(--oneui-text);
-    font-size: 0.76rem;
+    font-size: 0.68rem;
     font-weight: 500;
     text-decoration: none;
+    white-space: nowrap;
     transition: border-color 0.2s;
 }
 
 .gh-repo span {
-    font-size: 0.7rem;
+    margin-left: 4px;
+    font-size: 0.62rem;
     font-weight: 400;
     color: var(--oneui-muted);
 }
@@ -3011,10 +3027,14 @@ body:not(.light) .pcard > img {
     background: linear-gradient(150deg, #2f6bff 0%, var(--glow) 60%, #5b45e0 100%);
 }
 
+/* Samma mängd glöd som i ljust läge (theme-light.css), bara i blått */
 body:not(.light) .lock .portrait {
     box-shadow:
-        0 0 40px color-mix(in srgb, var(--glow) 95%, transparent),
-        0 0 90px color-mix(in srgb, var(--glow) 70%, transparent);
+        0 0 8px color-mix(in srgb, var(--glow) 75%, transparent),
+        0 0 16px color-mix(in srgb, var(--glow) 65%, transparent),
+        0 0 24px color-mix(in srgb, var(--glow) 55%, transparent);
+    filter: drop-shadow(0 0 8px color-mix(in srgb, var(--glow) 75%, transparent))
+            brightness(1.22);
 }
 
 body:not(.light) .pcard > img {

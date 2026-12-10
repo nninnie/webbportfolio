@@ -14,7 +14,7 @@ const GITHUB_URL = "https://github-contributions-api.jogruber.de/v4/nninnie?y=la
 const REPOS_URL = "https://api.github.com/users/nninnie/repos?sort=pushed&per_page=100";
 
 const DAYS_IN_YEAR = 365;
-const REPOS_TO_SHOW = 3;
+const REPOS_TO_SHOW = 2;   // två repon med datum ryms på en rad
 
 // Samma gräns som vädret: efter 5 sekunder ger vi upp
 const TIMEOUT_MS = 5000;

@@ -57,8 +57,12 @@
     border-radius: 14px;
     padding: 12px 14px;
     margin: 14px 0;
-    overflow-x: auto;
-    white-space: nowrap;
+    /* Frågan scrollar aldrig: texten blir mindre på smala skärmar
+       och bryts till en ny rad om den ändå inte får plats */
+    font-size: clamp(0.72rem, 1.6vw, 0.84rem);
+    line-height: 1.6;
+    white-space: normal;
+    overflow-wrap: anywhere;
 }
 
 .sql-k { color: #ff6fb1; }
@@ -206,7 +210,6 @@ body.light .sql-result td {
 /* Typkolumnen göms och segmenten blir mindre så att allt får plats */
 @media (max-width: 600px) {
     .sql-console { font-size: 0.8rem; }
-    .sql-query { white-space: normal; }
     .sql-result th:nth-child(2),
     .sql-result td:nth-child(2) { display: none; }
     .sql-seg i { width: 9px; }

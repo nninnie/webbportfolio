@@ -57,7 +57,7 @@ const EN = {
     "navLinks.6": "Currently",
     "mobileMenu.6": "Currently",
     "skills.1": "<span class=\"accent\">/</span> Skills",
-    "skills.2": "What I work with the most within <span class=\"key-pink\">.NET</span>, web development and <span class=\"key-blue\">UX/UI</span>.",
+    "skills.2": "What I work with the most: <span class=\"key-pink\">.NET</span>, web development and <span class=\"key-blue\">UX/UI</span>.",
     "skills.10": "Categories",
     "skills.8": "Courses",
     "skills.9": ".NET System Developer · YH Akademin",
