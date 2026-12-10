@@ -2,7 +2,7 @@
    💡 HERO – skrivmaskinseffekt (skriver, väntar, suddar, nästa ord)
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 const wordsSv = [
     "Skalbara lösningar",

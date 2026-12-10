@@ -2,7 +2,7 @@
    📩 KONTAKT – popup, formulär (validering + AJAX), toast och telefon på dator
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 const PHONE_NUMBER = "+46735704368";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;

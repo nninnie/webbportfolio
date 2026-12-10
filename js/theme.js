@@ -2,7 +2,7 @@
    🌗 TEMA, 🌍 SPRÅK och 🎨 GLÖDFÄRG
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 // Standardfärger för glöden (--glow) i respektive tema
 const defaultDarkGlow = "#1428A0";   // blå

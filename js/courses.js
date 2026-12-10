@@ -4,7 +4,7 @@
    ✓ klar, ● pågår, ○ kommande. Datumen kommer från utbildningsöversikten.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js";
+import { isEnglishPage } from "./utils.js?v=2";
 
 // Exporteras så att rutan i Kontakt (status-widget.js) använder samma datum.
 // short = kortare namn som får plats i rutan.
