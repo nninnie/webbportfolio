@@ -36,9 +36,10 @@ export function initStarfield() {
 
     function rita() {
         const ljust = document.body.classList.contains("light");
+        // Ljust läge: violett, sidans teknikfärg (rosa är huvudfärgen).
         // Ljust läge har mörkare toner, så att den syns lika bra på den ljusa bakgrunden
-        const linje = ljust ? "212, 63, 170" : "154, 140, 255";    // rosa / lila
-        const prick = ljust ? "#ec7a32" : "#c9c6ff";              // aprikos / ljuslila
+        const linje = ljust ? "124, 58, 237" : "154, 140, 255";    // violett / lila
+        const prick = ljust ? "#7c3aed" : "#c9c6ff";              // samma violett / ljuslila
 
         ctx.clearRect(0, 0, canvas.width, canvas.height);
 
@@ -49,7 +50,7 @@ export function initStarfield() {
                 const d = Math.hypot(a.x - b.x, a.y - b.y);
                 if (d < AVSTAND) {
                     ctx.strokeStyle = `rgba(${linje}, ${1 - d / AVSTAND})`;
-                    ctx.lineWidth = 0.7;
+                    ctx.lineWidth = ljust ? 1 : 0.7;   // lite tjockare på ljus bakgrund
                     ctx.beginPath();
                     ctx.moveTo(a.x, a.y);
                     ctx.lineTo(b.x, b.y);
@@ -62,7 +63,7 @@ export function initStarfield() {
         ctx.fillStyle = prick;
         punkter.forEach((p) => {
             ctx.beginPath();
-            ctx.arc(p.x, p.y, 2, 0, Math.PI * 2);
+            ctx.arc(p.x, p.y, ljust ? 2.4 : 2, 0, Math.PI * 2);
             ctx.fill();
         });
     }
