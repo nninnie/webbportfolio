@@ -1,0 +1,254 @@
+/* =========================================================
+   references-holo.css
+   Referenserna som hologramkort med kontaktlista (js/references.js).
+   Till vänster en lista med personer, till höger den valda personen
+   i ett glaskort med svagt rutnät och glöd. Laddas sist.
+   ========================================================= */
+
+.chat.holo {
+    display: grid;
+    grid-template-columns: 230px minmax(0, 1fr);
+    gap: 18px;
+    padding: 22px;
+}
+
+/* ---------- Kontaktlistan ---------- */
+.holo-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.holo-contact {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px 12px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: inherit;
+    font: 500 0.85rem Poppins, sans-serif;
+    text-align: left;
+    cursor: pointer;
+    opacity: 0.62;
+    transition: opacity 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.holo-contact:hover,
+.holo-contact.is-active {
+    opacity: 1;
+}
+
+.holo-contact.is-active {
+    border-color: rgba(159, 77, 255, 0.7);
+    box-shadow: 0 0 18px -4px #9f4dff;
+}
+
+.holo-contact:focus-visible,
+.holo-arrows button:focus-visible {
+    outline: 2px solid #9f4dff;
+    outline-offset: 2px;
+}
+
+.holo-who small {
+    display: block;
+    font-size: 0.7rem;
+    font-weight: 400;
+    opacity: 0.65;
+}
+
+/* Initialerna: samma knoppar som förut, lite rundare.
+   #reference behövs för att vinna över bubblornas placering i oneui.css */
+#reference .chat.holo .holo-av {
+    position: static;
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    flex: none;
+}
+
+#reference .chat.holo .holo-av-big {
+    width: 64px;
+    height: 64px;
+    border-radius: 20px;
+    font-size: 1.2rem;
+}
+
+/* ---------- Kortet ---------- */
+.holo-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    padding: 28px 30px 72px;
+    background: linear-gradient(160deg, rgba(123, 107, 255, 0.16), rgba(255, 0, 200, 0.06));
+    border: 1px solid rgba(159, 77, 255, 0.45);
+    box-shadow: 0 0 30px -12px #9f4dff;
+}
+
+/* Hologramrutnätet: tunna vågräta linjer */
+.holo-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 4px);
+    pointer-events: none;
+}
+
+.holo-head {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    position: relative;
+}
+
+.holo-name {
+    display: block;
+    font-size: 1.2rem;
+}
+
+.holo-role {
+    font-size: 0.82rem;
+    opacity: 0.7;
+}
+
+.holo-quote {
+    position: relative;
+    margin: 20px 0 12px;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+
+.holo-sign {
+    position: relative;
+    margin: 0;
+}
+
+/* Prickarna visar vilken person som syns */
+.holo-dots {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 32px;
+    display: flex;
+    gap: 7px;
+    justify-content: center;
+}
+
+.holo-dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(150, 140, 200, 0.35);
+    transition: width 0.3s ease;
+}
+
+.holo-dots i.is-active {
+    width: 26px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, #7b6bff, #ff00c8);
+    box-shadow: 0 0 8px #9f4dff;
+}
+
+.holo-arrows {
+    position: absolute;
+    right: 22px;
+    bottom: 20px;
+    display: flex;
+    gap: 8px;
+}
+
+.holo-arrows button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 1.1rem;
+    color: inherit;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: rgba(255, 255, 255, 0.06);
+    cursor: pointer;
+}
+
+/* Mjuk intoning när personen byts */
+.holo-card.is-switching .holo-head,
+.holo-card.is-switching .holo-quote,
+.holo-card.is-switching .holo-sign {
+    animation: holo-in 0.45s ease;
+}
+
+@keyframes holo-in {
+    from { opacity: 0; transform: translateY(6px); }
+    to   { opacity: 1; transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .holo-card.is-switching .holo-head,
+    .holo-card.is-switching .holo-quote,
+    .holo-card.is-switching .holo-sign {
+        animation: none;
+    }
+}
+
+/* ---------- Ljust läge ---------- */
+body.light .holo-contact {
+    background: rgba(255, 255, 255, 0.6);
+    border-color: rgba(255, 255, 255, 0.95);
+}
+
+body.light .holo-contact.is-active {
+    border-color: #f4a3d4;
+    box-shadow: 0 0 18px -4px #ee6fd0;
+}
+
+body.light .holo-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.8), rgba(253, 228, 208, 0.6));
+    border-color: #f4b8d8;
+    box-shadow: 0 0 30px -12px #ee6fd0;
+}
+
+body.light .holo-card::before {
+    background: repeating-linear-gradient(0deg, rgba(238, 111, 208, 0.04) 0 1px, transparent 1px 4px);
+}
+
+body.light .holo-dots i.is-active {
+    background: linear-gradient(90deg, #ee6fd0, #f6a96b);
+    box-shadow: 0 0 8px #ee6fd0;
+}
+
+body.light .holo-arrows button {
+    border-color: rgba(238, 111, 208, 0.3);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+/* ---------- Mobil och surfplatta ---------- */
+/* Listan blir en rad med knoppar ovanför kortet */
+@media (max-width: 760px) {
+    .chat.holo {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .holo-list {
+        flex-direction: row;
+        justify-content: center;
+    }
+
+    .holo-contact {
+        padding: 6px;
+        border-radius: 16px;
+    }
+
+    .holo-who {
+        display: none;      /* bara initialerna på små skärmar */
+    }
+
+    .holo-card {
+        padding: 22px 20px 68px;
+    }
+
+    .holo-quote {
+        font-size: 0.92rem;
+    }
+}
