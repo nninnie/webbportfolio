@@ -18,18 +18,20 @@ const skills = {
     Backend: [
         { namn: "C# / .NET", typ: ["Språk", "Language"], projekt: [BANK, API, SURR, HOTELL, GULD, FILM, KASSA] },
         { namn: "SQL Server", typ: ["Databas", "Database"], projekt: [BANK, API, HOTELL, GULD, FILM] },
-        { namn: "EF Core · LINQ", typ: ["ORM", "ORM"], projekt: [BANK, API, SURR, HOTELL] },
+        // Kassasystemet har LINQ men inte EF Core
+        { namn: "EF Core · LINQ", typ: ["ORM", "ORM"], projekt: [BANK, API, SURR, HOTELL, KASSA] },
         { namn: "ASP.NET Core", typ: ["Ramverk", "Framework"], projekt: [BANK, API, SURR] },
-        { namn: "REST API · Swagger", typ: ["API", "API"], projekt: [API] },
+        { namn: "REST API", typ: ["API", "API"], projekt: [API] },
         { namn: "MSTest · TDD", typ: ["Test", "Testing"], projekt: [SURR] }
     ],
     Frontend: [
         { namn: "HTML5 · CSS3", typ: ["Webb", "Web"], projekt: [WEB, BANK, SURR] },
         { namn: "JavaScript", typ: ["Språk", "Language"], projekt: [WEB, BANK] },
         { namn: "Bootstrap", typ: ["Ramverk", "Framework"], projekt: [BANK] },
-        { namn: "Responsiv design", namnEn: "Responsive design", typ: ["Layout", "Layout"], projekt: [WEB] },
+        { namn: "Responsiv design", namnEn: "Responsive design", typ: ["Layout", "Layout"], projekt: [WEB, BANK, SURR] },
         { namn: "UX/UI · Figma", typ: ["Design", "Design"], projekt: [WEB] },
-        { namn: "Tillgänglighet (WCAG)", namnEn: "Accessibility (WCAG)", typ: ["Kvalitet", "Quality"], projekt: [WEB] }
+        // MyBank läggs till när den är granskad mot WCAG
+        { namn: "Tillgänglighet (WCAG)", namnEn: "Accessibility (WCAG)", typ: ["Kvalitet", "Quality"], projekt: [WEB, SURR] }
     ],
     Verktyg: [
         { namn: "Git · GitHub", typ: ["Versionshantering", "Version control"], projekt: ALLA },
@@ -37,7 +39,7 @@ const skills = {
         { namn: "VS Code", typ: ["Editor", "Editor"], projekt: [WEB] },
         { namn: "Azure", typ: ["Moln", "Cloud"], projekt: [BANK, SURR] },
         { namn: "GitHub Actions · CI", typ: ["Automation", "Automation"], projekt: [WEB] },
-        { namn: "Swagger · Postman", typ: ["API-test", "API testing"], projekt: [API] }
+        { namn: "Swagger", typ: ["API-test", "API testing"], projekt: [API] }
     ]
 };
 
