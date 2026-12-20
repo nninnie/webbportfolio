@@ -6,7 +6,7 @@
    Språket väljs med knappen i menyn (sparas i webbläsaren) eller ?lang=en i länken.
 ----------------------------------------- */
 
-import { isEnglishPage, language } from "./utils.js?v=2";
+import { isEnglishPage, language } from "./utils.js?v=3";
 
 const EN = {
     "page.1": "Skip to content",
@@ -48,9 +48,9 @@ const EN = {
     "now.1": "<span class=\"accent\">/</span> Currently",
     "now.2": "Projects",
     "now.3": "What I'm building",
-    "now.4": "Ongoing",
+    "now.4": "Done",
     "now.5": "Snooker Tournament API",
-    "now.6": "Nov – Dec 2026",
+    "now.6": "Submitted 21 Dec",
     "now.7": "Upcoming",
     "now.8": "Own project",
     "now.9": "Planning phase",

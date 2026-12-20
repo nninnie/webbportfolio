@@ -7,8 +7,8 @@
    Testa ett datum: lägg till ?datum=2027-06-15 i adressen.
 ----------------------------------------- */
 
-import { COURSES } from "./courses.js?v=2";
-import { isEnglishPage } from "./utils.js?v=2";
+import { COURSES } from "./courses.js?v=3";
+import { isEnglishPage } from "./utils.js?v=3";
 
 const LIA = {
     company: "Dekiru",
