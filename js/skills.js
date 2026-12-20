@@ -6,7 +6,7 @@
    Nytt projekt = lägg till namnet i listan för de skills det använder.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js?v=3";
+import { isEnglishPage } from "./utils.js?v=4";
 
 // Projektnamnen är samma som korten i Portfolio (js/projects.js)
 const SNOOKER = "Snooker", BANK = "MyBank", API = "APIAnnons", SURR = "Bra Surr", WEB = "Webbportfolio",

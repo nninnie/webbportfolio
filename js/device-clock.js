@@ -2,7 +2,7 @@
    🕒 KLOCKA OCH DATUM i telefonens/surfplattans/laptopens statusrad
 ----------------------------------------- */
 
-import { isEnglishPage, setText } from "./utils.js?v=3";
+import { isEnglishPage, setText } from "./utils.js?v=4";
 
 function updateDeviceClock() {
     const now = new Date();
