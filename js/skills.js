@@ -6,23 +6,23 @@
    Nytt projekt = lägg till namnet i listan för de skills det använder.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js?v=2";
+import { isEnglishPage } from "./utils.js?v=3";
 
 // Projektnamnen är samma som korten i Portfolio (js/projects.js)
-const BANK = "MyBank", API = "APIAnnons", SURR = "Bra Surr", WEB = "Webbportfolio",
+const SNOOKER = "Snooker", BANK = "MyBank", API = "APIAnnons", SURR = "Bra Surr", WEB = "Webbportfolio",
       HOTELL = "Hotellbokning", GULD = "Guldkortet", FILM = "Filmregister", KASSA = "Kassasystem";
-const ALLA = [BANK, API, SURR, WEB, HOTELL, GULD, FILM, KASSA];
+const ALLA = [SNOOKER, BANK, API, SURR, WEB, HOTELL, GULD, FILM, KASSA];
 
 // typ: [svenska, engelska]
 const skills = {
     Backend: [
-        { namn: "C# / .NET", typ: ["Språk", "Language"], projekt: [BANK, API, SURR, HOTELL, GULD, FILM, KASSA] },
-        { namn: "SQL Server", typ: ["Databas", "Database"], projekt: [BANK, API, HOTELL, GULD, FILM] },
+        { namn: "C# / .NET", typ: ["Språk", "Language"], projekt: [SNOOKER, BANK, API, SURR, HOTELL, GULD, FILM, KASSA] },
+        { namn: "SQL Server", typ: ["Databas", "Database"], projekt: [SNOOKER, BANK, API, HOTELL, GULD, FILM] },
         // Kassasystemet har LINQ men inte EF Core
-        { namn: "EF Core · LINQ", typ: ["ORM", "ORM"], projekt: [BANK, API, SURR, HOTELL, KASSA] },
-        { namn: "ASP.NET Core", typ: ["Ramverk", "Framework"], projekt: [BANK, API, SURR] },
-        { namn: "REST API", typ: ["API", "API"], projekt: [API] },
-        { namn: "MSTest · TDD", typ: ["Test", "Testing"], projekt: [SURR] }
+        { namn: "EF Core · LINQ", typ: ["ORM", "ORM"], projekt: [SNOOKER, BANK, API, SURR, HOTELL, KASSA] },
+        { namn: "ASP.NET Core", typ: ["Ramverk", "Framework"], projekt: [SNOOKER, BANK, API, SURR] },
+        { namn: "REST API", typ: ["API", "API"], projekt: [SNOOKER, API] },
+        { namn: "TDD · xUnit · MSTest", typ: ["Test", "Testing"], projekt: [SNOOKER, SURR] }
     ],
     Frontend: [
         { namn: "HTML5 · CSS3", typ: ["Webb", "Web"], projekt: [WEB, BANK, SURR] },
@@ -35,11 +35,11 @@ const skills = {
     ],
     Verktyg: [
         { namn: "Git · GitHub", typ: ["Versionshantering", "Version control"], projekt: ALLA },
-        { namn: "Visual Studio", typ: ["IDE", "IDE"], projekt: [BANK, API, SURR, HOTELL, GULD, FILM, KASSA] },
+        { namn: "Visual Studio", typ: ["IDE", "IDE"], projekt: [SNOOKER, BANK, API, SURR, HOTELL, GULD, FILM, KASSA] },
         { namn: "VS Code", typ: ["Editor", "Editor"], projekt: [WEB] },
         { namn: "Azure", typ: ["Moln", "Cloud"], projekt: [BANK, SURR] },
         { namn: "GitHub Actions · CI", typ: ["Automation", "Automation"], projekt: [WEB] },
-        { namn: "Swagger", typ: ["API-test", "API testing"], projekt: [API] }
+        { namn: "Swagger", typ: ["API-test", "API testing"], projekt: [SNOOKER, API] }
     ]
 };
 

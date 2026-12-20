@@ -4,10 +4,21 @@
    Ordningen är den en arbetsgivare bör se dem i: det viktigaste först.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js?v=2";
+import { isEnglishPage } from "./utils.js?v=3";
 
 // icon = linjeikon i image/projects (Lucide, ISC-licens)
 const projectsSv = {
+    "Snooker Tournament API": {
+        icon: "trophy",
+        description: "Turnerings-API i ASP.NET Core Web API med EF Core och SQL Server, byggt med TDD och xUnit.",
+        fullDescription: "Ett API för spelare, snookerturneringar, anmälningar och lottning av matcher. Startprojektet hade avsiktliga buggar och ofärdiga affärsregler. Jag rättade dem med testdriven utveckling: först ett test som fallerar (RED), sedan koden som får det att gå igenom (GREEN), i separata commits. Byggt som individuell examination i kursen Testdriven utveckling.",
+        github: "https://github.com/nninnie/SnookerTournamentAPI",
+        demo: "https://github.com/nninnie/SnookerTournamentAPI#readme",
+        tech: ["C#", ".NET", "SQL"],
+        features: ["ASP.NET Core Web API + EF Core (SQL Server)", "TDD med RED- och GREEN-commits", "26 tester: xUnit, Moq och integrationstester", "Max 16 deltagare, ingen dubbelanmälan (409)", "Lottning av matcher, Swagger UI"],
+        img: "image/portfolio/snooker.jpg"
+    },
+
     "MyBank – Bankadministration": {
         icon: "landmark",
         description: "Webbsystem för bankpersonal byggt i ASP.NET Core Razor Pages, EF Core och Identity.",
@@ -98,6 +109,17 @@ const projectsSv = {
 };
 
 const projectsEn = {
+    "Snooker Tournament API": {
+        icon: "trophy",
+        description: "Tournament API built with ASP.NET Core Web API, EF Core and SQL Server, using TDD and xUnit.",
+        fullDescription: "An API for players, snooker tournaments, registrations and match draws. The starter project had deliberate bugs and unfinished business rules. I fixed them with test-driven development: first a failing test (RED), then the code that makes it pass (GREEN), in separate commits. Built as an individual exam in the course Test-Driven Development.",
+        github: "https://github.com/nninnie/SnookerTournamentAPI",
+        demo: "https://github.com/nninnie/SnookerTournamentAPI#readme",
+        tech: ["C#", ".NET", "SQL"],
+        features: ["ASP.NET Core Web API + EF Core (SQL Server)", "TDD with RED and GREEN commits", "26 tests: xUnit, Moq and integration tests", "Max 16 players, no double registration (409)", "Match draws, Swagger UI"],
+        img: "image/portfolio/snooker.jpg"
+    },
+
     "MyBank – Bank administration": {
         icon: "landmark",
         description: "Web system for bank staff built with ASP.NET Core Razor Pages, EF Core and Identity.",
@@ -226,9 +248,9 @@ function renderProjectCards(projects) {
             </div>
 
             <div class="win-body glass">
-                <!-- Två skärmbilder: mörk (filnamn + "-dark") och ljus. CSS visar rätt för temat. -->
+                <!-- Två skärmbilder: mörk (filnamn + "-dark", samma filändelse) och ljus. CSS visar rätt för temat. -->
                 <div class="win-shot">
-                    <img src="${data.img.replace(".webp", "-dark.webp")}" alt="" class="img-dark" loading="lazy">
+                    <img src="${data.img.replace(/\.(\w+)$/, "-dark.$1")}" alt="" class="img-dark" loading="lazy">
                     <img src="${data.img}" alt="" class="img-light" loading="lazy">
                 </div>
                 <div class="win-meta">
