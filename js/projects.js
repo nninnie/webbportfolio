@@ -4,9 +4,15 @@
    Ordningen är den en arbetsgivare bör se dem i: det viktigaste först.
 ----------------------------------------- */
 
-import { isEnglishPage } from "./utils.js?v=4";
+import { isEnglishPage } from "./utils.js?v=5";
 
 // icon = linjeikon i image/projects (Lucide, ISC-licens)
+// Höj BILD_V när en projektbild byts, så att webbläsaren hämtar den nya
+const BILD_V = 5;
+
+// Bildens sökväg med tillägg före filändelsen, t.ex. "-dark" eller "-liten" (halv storlek för mobil)
+const bild = (img, tillagg) => img.replace(/\.(\w+)$/, `${tillagg}.$1`) + `?v=${BILD_V}`;
+
 const projectsSv = {
     "Snooker Tournament API": {
         icon: "trophy",
@@ -16,7 +22,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/SnookerTournamentAPI#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core Web API + EF Core (SQL Server)", "TDD med RED- och GREEN-commits", "26 tester: xUnit, Moq och integrationstester", "Max 16 deltagare, ingen dubbelanmälan (409)", "Lottning av matcher, Swagger UI"],
-        img: "image/portfolio/snooker.jpg"
+        img: "image/portfolio/snooker.jpg",
+        alt: "Swagger för Snooker Tournament API och en testkörning där 26 av 26 tester går igenom"
     },
 
     "MyBank – Bankadministration": {
@@ -27,7 +34,8 @@ const projectsSv = {
         demo: "https://bankapp-ninnie-afebhbh6b8cjezg0.swedencentral-01.azurewebsites.net",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core Razor Pages", "EF Core (Database First)", "Identity med rollerna Admin/Cashier", "Saldo ändras bara via transaktioner", "Lagerindelning + AutoMapper"],
-        img: "image/portfolio/bankapp.jpg"
+        img: "image/portfolio/bankapp.jpg",
+        alt: "MyBank-webbappen med landsstatistik och konsolprogrammet som hittar misstänkta transaktioner"
     },
 
     "APIAnnons – REST API": {
@@ -38,7 +46,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/APIAnnons#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core Web API (controllers)", "EF Core Code First", "GET, POST, PUT, PATCH och DELETE", "DTO:er och rätt statuskoder (201, 204, 400, 404)", "Swagger UI"],
-        img: "image/portfolio/apiannons.jpg"
+        img: "image/portfolio/apiannons.jpg",
+        alt: "Swagger för APIAnnons med ett GET-anrop som svarar 200 OK med annonser"
     },
 
     "Bra Surr – Forum": {
@@ -49,7 +58,8 @@ const projectsSv = {
         demo: "https://brasurr-ninnie-bkf7g5ecevacb8f3.swedencentral-01.azurewebsites.net",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core MVC + EF Core (SQLite)", "Identity med rollerna Admin/Moderator", "Citat, sök och sidbläddring", "Fästa, låsa och anmäla inlägg", "28 tester med MSTest"],
-        img: "image/portfolio/bra-surr.jpg"
+        img: "image/portfolio/bra-surr.jpg",
+        alt: "Bra Surr-forumets startsida och en tråd med inlägg"
     },
 
     "Webbportfolio – nninnie.se": {
@@ -60,7 +70,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/webbportfolio#readme",
         tech: ["HTML", "CSS", "JavaScript"],
         features: ["ES-moduler, en modul per ansvar", "Mörkt/ljust läge och egen glödfärg", "Två språk via data-i18n och en ordlista", "Väder-API (Open-Meteo) med fetch", "HTML-validering och Lighthouse i GitHub Actions"],
-        img: "image/portfolio/webbportfolio.jpg"
+        img: "image/portfolio/webbportfolio.jpg",
+        alt: "Den här portfoliosidan i mörkt och ljust tema"
     },
 
     "Hotellbokningssystem": {
@@ -71,7 +82,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/HotelBooking#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["EF Core Code First", "Dependency Injection (Autofac)", "Kontroll av dubbelbokningar", "Fakturor och betalningar", "Inloggning med roller"],
-        img: "image/portfolio/hotel-booking.jpg"
+        img: "image/portfolio/hotel-booking.jpg",
+        alt: "Hotellbokningens rumslista och bokningsvy"
     },
 
     "Guldkortet": {
@@ -82,7 +94,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/Guldkortet",
         tech: ["C#", ".NET", "SQL"],
         features: ["TCP-server (TcpListener, NetworkStream)", "async/await och trådsäker UI-uppdatering (Invoke)", "Arv och polymorfism för belöningar", "Parametriserade SQL-frågor", "Loggning till fil"],
-        img: "image/portfolio/guldkortet.jpg"
+        img: "image/portfolio/guldkortet.jpg",
+        alt: "Guldkortet-appen som tar emot kortkoder och NOS-exportprogrammet som skickar dem"
     },
 
     "Filmregister": {
@@ -93,7 +106,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/ADONet-MovieRegister#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["ADO.NET (SqlConnection, SqlCommand)", "Parametriserade SQL-frågor", "Repository-mönster", "Relation Genre (1) → Movie (N)", "Spectre.Console-UI"],
-        img: "image/portfolio/movie-register.jpg"
+        img: "image/portfolio/movie-register.jpg",
+        alt: "Filmregistrets filmlista och huvudmeny i konsolen"
     },
 
     "Kassasystem": {
@@ -104,7 +118,8 @@ const projectsSv = {
         demo: "https://github.com/nninnie/CashRegisterSystem",
         tech: ["C#", ".NET"],
         features: ["Inslag med PLU-kod och vikt/antal", "Kampanjer och rabatter", "Kvitto med löpnummer", "Filbaserad lagring", "OOP och lagerindelning"],
-        img: "image/portfolio/kassa-system.jpg"
+        img: "image/portfolio/kassa-system.jpg",
+        alt: "Kassasystemet i konsolen och ett utskrivet kvitto"
     }
 };
 
@@ -117,7 +132,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/SnookerTournamentAPI#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core Web API + EF Core (SQL Server)", "TDD with RED and GREEN commits", "26 tests: xUnit, Moq and integration tests", "Max 16 players, no double registration (409)", "Match draws, Swagger UI"],
-        img: "image/portfolio/snooker.jpg"
+        img: "image/portfolio/snooker.jpg",
+        alt: "Swagger for Snooker Tournament API and a test run where 26 of 26 tests pass"
     },
 
     "MyBank – Bank administration": {
@@ -128,7 +144,8 @@ const projectsEn = {
         demo: "https://bankapp-ninnie-afebhbh6b8cjezg0.swedencentral-01.azurewebsites.net",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core Razor Pages", "EF Core (Database First)", "Identity with Admin/Cashier roles", "Balance only changes via transactions", "Layered architecture + AutoMapper"],
-        img: "image/portfolio/bankapp.jpg"
+        img: "image/portfolio/bankapp.jpg",
+        alt: "The MyBank web app with country statistics and the console app that finds suspicious transactions"
     },
 
     "APIAnnons – REST API": {
@@ -139,7 +156,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/APIAnnons#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core Web API (controllers)", "EF Core Code First", "GET, POST, PUT, PATCH and DELETE", "DTOs and correct status codes (201, 204, 400, 404)", "Swagger UI"],
-        img: "image/portfolio/apiannons.jpg"
+        img: "image/portfolio/apiannons.jpg",
+        alt: "Swagger for APIAnnons with a GET request returning 200 OK with ads"
     },
 
     "Bra Surr – Forum": {
@@ -150,7 +168,8 @@ const projectsEn = {
         demo: "https://brasurr-ninnie-bkf7g5ecevacb8f3.swedencentral-01.azurewebsites.net",
         tech: ["C#", ".NET", "SQL"],
         features: ["ASP.NET Core MVC + EF Core (SQLite)", "Identity with Admin/Moderator roles", "Quotes, search and paging", "Pin, lock and report posts", "28 tests with MSTest"],
-        img: "image/portfolio/bra-surr.jpg"
+        img: "image/portfolio/bra-surr.jpg",
+        alt: "The Bra Surr forum start page and a thread with posts"
     },
 
     "Web portfolio – nninnie.se": {
@@ -161,7 +180,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/webbportfolio#readme",
         tech: ["HTML", "CSS", "JavaScript"],
         features: ["ES modules, one module per responsibility", "Dark/light mode and custom glow colour", "Two languages via data-i18n and a dictionary", "Weather API (Open-Meteo) with fetch", "HTML validation and Lighthouse in GitHub Actions"],
-        img: "image/portfolio/webbportfolio.jpg"
+        img: "image/portfolio/webbportfolio.jpg",
+        alt: "This portfolio site in dark and light theme"
     },
 
     "Hotel Booking System": {
@@ -172,7 +192,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/HotelBooking#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["EF Core Code First", "Dependency Injection (Autofac)", "Double booking checks", "Invoices and payments", "Login with roles"],
-        img: "image/portfolio/hotel-booking.jpg"
+        img: "image/portfolio/hotel-booking.jpg",
+        alt: "The hotel booking room list and booking view"
     },
 
     "Gold Card": {
@@ -183,7 +204,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/Guldkortet",
         tech: ["C#", ".NET", "SQL"],
         features: ["TCP server (TcpListener, NetworkStream)", "async/await and thread-safe UI updates (Invoke)", "Inheritance and polymorphism for rewards", "Parameterized SQL queries", "Logging to file"],
-        img: "image/portfolio/guldkortet.jpg"
+        img: "image/portfolio/guldkortet.jpg",
+        alt: "The Guldkortet app receiving card codes and the NOS export program sending them"
     },
 
     "Movie Register": {
@@ -194,7 +216,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/ADONet-MovieRegister#readme",
         tech: ["C#", ".NET", "SQL"],
         features: ["ADO.NET (SqlConnection, SqlCommand)", "Parameterized SQL queries", "Repository pattern", "Relation Genre (1) → Movie (N)", "Spectre.Console UI"],
-        img: "image/portfolio/movie-register.jpg"
+        img: "image/portfolio/movie-register.jpg",
+        alt: "The movie register list and main menu in the console"
     },
 
     "Cash Register System": {
@@ -205,7 +228,8 @@ const projectsEn = {
         demo: "https://github.com/nninnie/CashRegisterSystem",
         tech: ["C#", ".NET"],
         features: ["PLU entry with weight/quantity", "Campaigns and discounts", "Numbered receipts", "File-based storage", "OOP and layered structure"],
-        img: "image/portfolio/kassa-system.jpg"
+        img: "image/portfolio/kassa-system.jpg",
+        alt: "The console cash register and a printed receipt"
     }
 };
 
@@ -248,10 +272,10 @@ function renderProjectCards(projects) {
             </div>
 
             <div class="win-body glass">
-                <!-- Två skärmbilder: mörk (filnamn + "-dark", samma filändelse) och ljus. CSS visar rätt för temat. -->
+                <!-- Två skärmbilder: mörk och ljus, CSS visar rätt för temat. srcset ger mobilen den halvstora bilden. -->
                 <div class="win-shot">
-                    <img src="${data.img.replace(/\.(\w+)$/, "-dark.$1")}" alt="" class="img-dark" loading="lazy">
-                    <img src="${data.img}" alt="" class="img-light" loading="lazy">
+                    <img src="${bild(data.img, "-dark")}" srcset="${bild(data.img, "-dark-liten")} 1060w, ${bild(data.img, "-dark")} 2120w" sizes="(max-width: 760px) 92vw, 420px" alt="${data.alt}" class="img-dark" loading="lazy">
+                    <img src="${bild(data.img, "")}" srcset="${bild(data.img, "-liten")} 1060w, ${bild(data.img, "")} 2120w" sizes="(max-width: 760px) 92vw, 420px" alt="${data.alt}" class="img-light" loading="lazy">
                 </div>
                 <div class="win-meta">
                     <p>${data.description}</p>
