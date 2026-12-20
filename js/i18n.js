@@ -6,7 +6,7 @@
    Språket väljs med knappen i menyn (sparas i webbläsaren) eller ?lang=en i länken.
 ----------------------------------------- */
 
-import { isEnglishPage, language } from "./utils.js?v=3";
+import { isEnglishPage, language } from "./utils.js?v=4";
 
 const EN = {
     "page.1": "Skip to content",
@@ -87,7 +87,7 @@ const EN = {
     "contact.6": "Cloud services",
     "contact.7": "Feb 8 – Mar 5",
     "contact.8.aria-label": "Shortcuts",
-    "contact.9": "<span class=\"desktop-icon-img\" aria-hidden=\"true\"><img src=\"image/portfolio/bankapp-dark.webp\" alt=\"\" width=\"34\" height=\"34\" class=\"desk-thumb\"></span>Projects",
+    "contact.9": "<span class=\"desktop-icon-img\" aria-hidden=\"true\"><img src=\"image/portfolio/bankapp-dark.jpg\" alt=\"\" width=\"34\" height=\"34\" class=\"desk-thumb\"></span>Projects",
     "contact.10": "<span class=\"desktop-icon-img\" aria-hidden=\"true\"><img src=\"image/portrait-ninnie-dahlstrom.webp\" alt=\"\" width=\"34\" height=\"34\" class=\"desk-thumb desk-thumb-round\" loading=\"lazy\"></span>About me",
     "contact.11": "Phone",
     "contact.12.aria-label": "Contact form",
